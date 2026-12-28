@@ -1,13 +1,13 @@
 {
-  "_ayuda": "Configuración de la web. Los productos y precios salen de los Excel del POS en carta/pos/ (npm run carta). Aquí solo se decide dónde va cada categoría del POS, sus íconos, las fotos y los recomendados. Las categorías se muestran en este orden.",
+  "_ayuda": "Configuración de la web. Los productos y precios salen de la exportación del POS (products-export.csv) en carta/pos/ (npm run carta). Aquí solo se decide dónde va cada categoría del POS, sus íconos, las fotos y los recomendados. \"ignorar\": categorías del POS que no van a la web (empaques). Las categorías se muestran en este orden.",
 
   "carta": {
-    "Café": { "icono": "coffee", "descripcion": "Café de la casa y bebidas calientes." },
-    "Bebidas refrescantes": { "icono": "cup-soda", "descripcion": "Jugos, granizados y sodas para refrescar tu sed." },
-    "Aromáticas": { "icono": "leaf", "descripcion": "Frutales y herbales, para las tardes frías del Valle." },
-    "Lonchera": { "icono": "sandwich", "descripcion": "Sánduches y bombas para acompañar tu bebida." },
+    "Bebidas": { "icono": "coffee", "descripcion": "Café de la casa, aromáticas, jugos, granizados, sodas y cervezas." },
+    "Comida": { "icono": "sandwich", "descripcion": "Sánduches, empanadas y algo dulce para acompañar tu bebida." },
     "Postres y Tortas": { "icono": "cake-slice", "descripcion": "Pregunta en la barra por los de hoy." }
   },
+
+  "ignorar": ["Bolsas"],
 
   "artesanias": {
     "Objetos en concreto": { "icono": "amphora", "descripcion": "Floreros, candelabros, cofres y figuras pintadas a mano.", "imagen": "scenes/vasija-ceramica.jpg" },

@@ -2,9 +2,12 @@
 //
 //   npm run carta
 //
-// Entrada:
+// Entrada (carta/pos/ NO se sube a git: trae costos y márgenes):
+//   carta/pos/*.csv   → exportación de productos del POS (columnas name, category, price, description, is_active).
+//                       Es la fuente recomendada: trae los precios reales tal como están en la caja.
 //   carta/pos/*.xlsx  → plantillas de importación del POS (hoja 1, columnas "Nombre *", "Categoría *", "Precio venta *",
-//                       "Descripción", "Activo", "Controlar inventario", "Stock"). NO se suben a git: traen costos y márgenes.
+//                       "Descripción", "Activo", "Controlar inventario", "Stock").
+//   Las columnas de costo nunca se leen.
 //   carta/web.json    → qué categoría va a la carta y cuál a artesanías, íconos, fotos y recomendados.
 // Salida (sí se sube; solo nombre, descripción, precio de venta y disponibilidad):
 //   src/content/menu/categories.json, src/content/menu/products.json,
@@ -22,7 +25,7 @@ const config = JSON.parse(fs.readFileSync('carta/web.json', 'utf8'));
 const norm = (s) => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
-const yes = (v) => ['si', 'sí', 'true', '1', 'x'].includes(norm(v));
+const yes = (v) => ['si', 'sí', 'yes', 'true', '1', 'x'].includes(norm(v));
 
 function toPrice(v) {
   if (v === null || v === undefined || v === '') return null;
@@ -30,24 +33,47 @@ function toPrice(v) {
   return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
 }
 
-// 1) Leer todas las filas de todos los Excel del POS.
-const files = fs.existsSync(POS_DIR) ? fs.readdirSync(POS_DIR).filter((f) => f.endsWith('.xlsx') && !f.startsWith('~$')) : [];
+// CSV con comillas (RFC 4180): campos entre comillas pueden traer comas y saltos de línea.
+function parseCsv(text) {
+  const out = [];
+  let row = [], field = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') (field += '"'), i++;
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') row.push(field), (field = '');
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(field), out.push(row), (row = []), (field = '');
+    } else field += ch;
+  }
+  if (field || row.length) row.push(field), out.push(row);
+  return out.filter((r) => r.some((v) => v.trim() !== ''));
+}
+
+// 1) Leer todas las filas de todos los archivos del POS.
+const files = fs.existsSync(POS_DIR) ? fs.readdirSync(POS_DIR).filter((f) => /\.(xlsx|csv)$/i.test(f) && !f.startsWith('~$')) : [];
 if (files.length === 0) {
-  console.error(`No hay Excel en ${POS_DIR}/. Copia ahí las plantillas de importación del POS.`);
+  console.error(`No hay archivos en ${POS_DIR}/. Copia ahí la exportación de productos del POS (.csv) o las plantillas (.xlsx).`);
   process.exit(1);
 }
 
 const rows = [];
 for (const f of files) {
-  const data = await readSheet(path.join(POS_DIR, f), 1);
+  const file = path.join(POS_DIR, f);
+  const data = f.toLowerCase().endsWith('.csv') ? parseCsv(fs.readFileSync(file, 'utf8')) : await readSheet(file, 1);
   const head = data[0].map(norm);
-  const col = (...names) => head.findIndex((h) => names.some((n) => h.startsWith(n)));
+  const col = (...names) => head.findIndex((h) => names.some((n) => h === n || h.startsWith(n + ' ')));
   const c = {
-    name: col('nombre'),
-    category: col('categoria'),
-    price: col('precio venta', 'precio'),
-    description: col('descripcion'),
-    active: col('activo'),
+    name: col('nombre', 'name'),
+    category: col('categoria', 'category'),
+    price: col('precio venta', 'precio', 'price'),
+    description: col('descripcion', 'description'),
+    active: col('activo', 'is_active'),
     track: col('controlar inventario'),
     stock: col('stock'),
   };
@@ -79,6 +105,7 @@ const menuMap = byNorm(menuCats);
 const craftMap = byNorm(craftCats);
 const fotos = config.fotos ?? {};
 const featured = new Set(config.recomendados ?? []);
+const ignored = new Set((config.ignorar ?? []).map(norm));
 
 const warnings = [];
 const usedIds = new Set();
@@ -101,6 +128,7 @@ for (const r of rows) {
   }
   const menuCat = menuMap[norm(r.category)];
   const craftCat = craftMap[norm(r.category)];
+  if (ignored.has(norm(r.category))) continue;
   if (!menuCat && !craftCat) {
     warnings.push(`${r.file} fila ${r.line}: la categoría "${r.category}" (${r.name}) no está en carta/web.json → no se publica. Agrégala en "carta" o en "artesanias".`);
     continue;

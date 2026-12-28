@@ -19,3 +19,8 @@ cantaro-pack/
 carta/pos/
 carta/fuentes/
 ~$*
+# Copias sueltas de Excel/Word en la raíz (pueden traer costos): nunca subirlas.
+/*.xlsx
+/*.xls
+/*.docx
+/*.csv

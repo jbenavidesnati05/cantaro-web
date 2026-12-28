@@ -27,18 +27,18 @@ npm run preview    # sirve dist/ para probar el build
 Todo el contenido está en archivos de datos; no hace falta tocar los componentes.
 Si un archivo tiene un error (falta un campo, precio con letras…), `npm run build` falla y avisa dónde.
 
-### Carta y artesanías: salen de los Excel del POS
+### Carta y artesanías: salen del POS
 
-La web usa **los mismos Excel con los que se alimenta el POS**. Un solo lugar para productos y precios:
+La web usa **la lista de productos del POS**. Un solo lugar para productos y precios:
 
-1. Actualiza las plantillas de importación del POS y cópialas en `carta/pos/`
-   (hoy: `Carta Cantaro - para importar.xlsx` y `Productos Cantaro - para importar.xlsx`).
+1. En el POS, exporta los productos (`products-export.csv`) y reemplaza el archivo en `carta/pos/`.
+   También acepta las plantillas de importación `.xlsx`; usa una sola fuente para no duplicar productos.
 2. Ejecuta `npm run carta`. Genera la carta (`/menu`) y el catálogo (`/artesanias`) y muestra un resumen.
 3. Revisa con `npm run dev` y publica con `git add -A && git commit -m "carta: actualización" && git push`. El QR no cambia.
 
 Reglas:
-- **Precio venta** vacío o `0` → la web muestra "Precio en barra" (nunca $0). Con precio → se publica tal cual.
-- **Activo = No** → no se publica. Inventario controlado con **Stock 0** → "Agotado".
+- **Precio** vacío o `0` → la web muestra "Precio en barra" (nunca $0). Con precio → se publica tal cual.
+- **Activo = No** (`is_active = no`) → no se publica. Categorías en `ignorar` (p. ej. Bolsas) → no se publican. Inventario controlado con **Stock 0** → "Agotado".
 - Se publica solo nombre, descripción y precio de venta. **Costo y margen nunca salen del computador**:
   `carta/pos/` y `carta/fuentes/` están fuera de git (el repositorio es público). No los subas.
 - Notas internas en la descripción ("Se compra por caja…") no se publican.
@@ -101,8 +101,7 @@ se publican con el aviso "de ejemplo". Cuando la información real esté cargada
 - [x] Número de WhatsApp (+57 310 3831420).
 - [ ] Dirección exacta, enlace de Google Maps y coordenadas (hoy son supuestos).
 - [ ] Horarios reales (hoy son supuestos: martes a domingo).
-- [x] Carta real y catálogo de artesanías con precios, generados desde los Excel del POS (`npm run carta`).
-- [ ] **Precios de la carta (cafetería)**: en el Excel del POS están en 0 → hoy se ve "Precio en barra".
+- [x] Carta real y catálogo de artesanías con precios reales, generados desde la exportación del POS (`npm run carta`).
 - [ ] Postres y tortas: en el POS hay un solo producto genérico ("Postre o torta").
 - [ ] Fotos reales de la carta y de las artesanías: hoy solo 6 bebidas tienen foto de referencia; el resto va sin foto.
 - [ ] Calendario real de talleres.
