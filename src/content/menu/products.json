@@ -1,27 +1,23 @@
 [
-  { "id": "tinto", "image": "photos/cafe-negro.jpg", "name": "Tinto", "description": "Café negro de la casa, suave y aromático.", "priceCOP": 2500, "categoryId": "cafes-calientes", "sortOrder": 1, "demo": true },
-  { "id": "americano", "image": "photos/cafe-negro.jpg", "name": "Americano", "description": "Espresso alargado con agua caliente.", "priceCOP": 4000, "categoryId": "cafes-calientes", "sortOrder": 2, "demo": true },
-  { "id": "cafe-con-leche", "image": "photos/latte.jpg", "name": "Café con leche", "description": "Café de la casa con leche espumada.", "priceCOP": 4500, "categoryId": "cafes-calientes", "sortOrder": 3, "demo": true },
-  { "id": "capuchino", "image": "photos/capuchino.jpg", "name": "Capuchino", "description": "Espresso, leche vaporizada y espuma cremosa.", "priceCOP": 7000, "categoryId": "cafes-calientes", "sortOrder": 4, "featured": true, "demo": true,
-    "variants": [ { "name": "Clásico", "priceCOP": 7000 }, { "name": "Con canela y panela", "priceCOP": 7500 } ] },
-  { "id": "mocaccino", "name": "Mocaccino", "description": "Espresso con chocolate y leche.", "priceCOP": 8500, "categoryId": "cafes-calientes", "sortOrder": 5, "demo": true },
+  { "id": "cafe-negro", "image": "photos/cafe-negro.jpg", "name": "Café negro", "description": "Sabor tradicional de la casa.", "priceCOP": 2500, "categoryId": "cafe", "sortOrder": 1, "pricePending": true },
+  { "id": "cafe-espumoso", "image": "menu/cafe-espumoso.jpg", "name": "Café espumoso", "description": "Delicioso café de la casa con leche espumosa.", "priceCOP": 4500, "categoryId": "cafe", "sortOrder": 2, "featured": true, "pricePending": true },
+  { "id": "carajillo", "image": "menu/carajillo.jpg", "name": "Carajillo", "description": "Deliciosa combinación de café con aguardiente, brandy o licor de café.", "priceCOP": 9000, "categoryId": "cafe", "sortOrder": 3, "pricePending": true },
+  { "id": "teterito", "image": "menu/teterito.jpg", "name": "Teterito", "description": "El tradicional aguapanela en leche.", "priceCOP": 4000, "categoryId": "cafe", "sortOrder": 4, "pricePending": true },
+  { "id": "chocolate", "image": "menu/chocolate.jpg", "name": "Chocolate", "description": "Cremoso, rico y reconfortante, combinación de la casa.", "priceCOP": 5000, "categoryId": "cafe", "sortOrder": 5, "featured": true, "pricePending": true },
 
-  { "id": "cafe-helado", "image": "photos/cafe-frio.jpg", "name": "Café helado", "description": "Café frío con hielo y un toque de panela.", "priceCOP": 7500, "categoryId": "cafes-frios", "sortOrder": 1, "demo": true },
-  { "id": "frappe-cafe", "name": "Frappé de café", "description": "Granizado de café con crema.", "priceCOP": 11000, "categoryId": "cafes-frios", "sortOrder": 2, "available": false, "demo": true },
+  { "id": "jugo-natural-agua", "image": "menu/jugo-agua.jpg", "name": "Jugo natural en agua", "description": "Deliciosas frutas de temporada del Valle de Sibundoy.", "priceCOP": 5000, "categoryId": "refrescantes", "sortOrder": 1, "pricePending": true },
+  { "id": "jugo-natural-leche", "image": "menu/jugo-leche.jpg", "name": "Jugo natural en leche", "description": "Fruta fresca en leche 100% pura.", "priceCOP": 6500, "categoryId": "refrescantes", "sortOrder": 2, "pricePending": true },
+  { "id": "granizado-cafe", "image": "menu/granizado-cafe.jpg", "name": "Granizado de café", "description": "Hielo finamente triturado con el sabor intenso y aromático de nuestro café. Refrescante, ligero y lleno de energía.", "priceCOP": 8000, "categoryId": "refrescantes", "sortOrder": 3, "featured": true, "pricePending": true },
+  { "id": "granizado-chocolate", "image": "menu/granizado-chocolate.jpg", "name": "Granizado de chocolate", "description": "Chocolate frío granizado al instante, la opción dulce y refrescante favorita de todos.", "priceCOP": 8000, "categoryId": "refrescantes", "sortOrder": 4, "pricePending": true },
+  { "id": "sodas-saborizadas", "image": "menu/sodas.jpg", "name": "Sodas saborizadas", "description": "Deliciosas y refrescantes sodas micheladas con fruta fresca. Sabores: Chispas rojas (frutos rojos) o Elixir tropical (mango y maracuyá).", "priceCOP": 9000, "categoryId": "refrescantes", "sortOrder": 5, "pricePending": true },
+  { "id": "agua-botella", "name": "Agua en botella", "description": "300 ml.", "priceCOP": 2500, "categoryId": "refrescantes", "sortOrder": 6, "pricePending": true },
 
-  { "id": "aromatica-hierbas", "name": "Aromática de hierbas", "description": "Hierbabuena, cidrón y limoncillo.", "priceCOP": 3500, "categoryId": "aromaticas", "sortOrder": 1, "demo": true },
-  { "id": "aromatica-frutas", "name": "Aromática de frutas", "description": "Frutas picadas en infusión caliente.", "priceCOP": 5000, "categoryId": "aromaticas", "sortOrder": 2, "featured": true, "demo": true },
-  { "id": "te-chai", "name": "Chai latte", "description": "Té especiado con leche espumada.", "priceCOP": 7500, "categoryId": "aromaticas", "sortOrder": 3, "demo": true },
+  { "id": "aromatica-clasica-cantaro", "image": "scenes/taza-hojas.jpg", "name": "Clásica Cántaro", "description": "Frutos rojos y menta. De sabor equilibrado, para tardes frías.", "priceCOP": 5000, "categoryId": "aromaticas", "sortOrder": 1, "featured": true, "pricePending": true },
+  { "id": "aromatica-frutal-andina", "image": "menu/frutal-andina.jpg", "name": "Frutal andina con licor", "description": "Hierbabuena, manzanilla y eucalipto. Guayaba, maracuyá y manzana con panela y canela. Reconfortante, especial para el frío.", "priceCOP": 10000, "categoryId": "aromaticas", "sortOrder": 2, "pricePending": true },
 
-  { "id": "chocolate-queso", "name": "Chocolate con queso", "description": "Chocolate de mesa caliente con queso campesino.", "priceCOP": 6500, "categoryId": "otras-bebidas", "sortOrder": 1, "demo": true },
-  { "id": "agua-panela", "name": "Agua de panela", "description": "Caliente, con limón o con queso.", "priceCOP": 3500, "categoryId": "otras-bebidas", "sortOrder": 2, "demo": true },
-  { "id": "jugo-natural", "name": "Jugo natural", "description": "Lulo, mora o maracuyá.", "priceCOP": 0, "categoryId": "otras-bebidas", "sortOrder": 3, "demo": true,
-    "variants": [ { "name": "En agua", "priceCOP": 5500 }, { "name": "En leche", "priceCOP": 6500 } ] },
-
-  { "id": "torta-chocolate", "name": "Torta de chocolate", "description": "Húmeda, con cobertura de chocolate.", "priceCOP": 8000, "categoryId": "tortas-postres", "sortOrder": 1, "featured": true, "demo": true },
-  { "id": "torta-zanahoria", "name": "Torta de zanahoria", "description": "Con nueces y crema de queso.", "priceCOP": 8000, "categoryId": "tortas-postres", "sortOrder": 2, "allergens": ["nueces", "lácteos", "gluten"], "demo": true },
-  { "id": "cheesecake-mora", "name": "Cheesecake de mora", "description": "Base de galleta y salsa de mora.", "priceCOP": 10000, "categoryId": "tortas-postres", "sortOrder": 3, "demo": true },
-  { "id": "pandeyuca", "name": "Pandeyuca", "description": "Recién horneado.", "priceCOP": 2500, "categoryId": "tortas-postres", "sortOrder": 4, "demo": true },
-
-  { "id": "cafe-de-olla", "image": "scenes/taza-hojas.jpg", "name": "Café de olla Cántaro", "description": "Café en olla de barro con canela, clavo y panela. Servido en taza de cerámica.", "priceCOP": 6000, "categoryId": "especiales", "sortOrder": 1, "featured": true, "demo": true }
+  { "id": "sanduche-cantaro", "name": "Sánduche Cántaro", "description": "Pan blando tajado, lechuga, tomate, jamón, mortadela, pepinillos, queso y salsa de la casa.", "priceCOP": 12000, "categoryId": "lonchera", "sortOrder": 1, "pricePending": true },
+  { "id": "sanduche-tropical", "name": "Sánduche tropical", "description": "Pan blando tajado, jamón, queso y salsa de piña de la casa.", "priceCOP": 10000, "categoryId": "lonchera", "sortOrder": 2, "pricePending": true },
+  { "id": "sanduche-verde-crunch", "name": "Sánduche verde crunch", "description": "Pan blando integral, lechuga y la deliciosa ensalada crocante de repollo.", "priceCOP": 10000, "categoryId": "lonchera", "sortOrder": 3, "pricePending": true },
+  { "id": "bomba-criolla", "name": "Bomba criolla", "description": "Bomba crocante de trigo, rellena de un delicioso guiso tradicional con lentejas, carne de res, pollo, arroz y papa. Acompañada con ají.", "priceCOP": 7000, "categoryId": "lonchera", "sortOrder": 4, "pricePending": true },
+  { "id": "bomba-quesuda", "name": "Bomba quesuda", "description": "Bomba crocante de trigo, cargada con rico queso doble crema caliente.", "priceCOP": 6000, "categoryId": "lonchera", "sortOrder": 5, "pricePending": true }
 ]

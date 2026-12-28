@@ -14,6 +14,23 @@ Reemplazarlas está en la lista de pendientes.
 | `src/assets/photos/capuchino.jpg` | https://unsplash.com/photos/1534778101976-62847782c213 |
 | `src/assets/photos/latte.jpg` | https://unsplash.com/photos/1570968915860-54d5c301fa9f |
 
+## Fotografías de la carta — dominio público (CC0, sin atribución obligatoria)
+Fotos de referencia de cada bebida (no son preparaciones de Cántaro). Encontradas vía [Openverse](https://openverse.org)
+con filtro de licencia CC0; recortadas a 640 × 640 en `src/assets/menu/`.
+
+| Archivo | Fuente (CC0) |
+|---|---|
+| `cafe-espumoso.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/30CA0EE09A.jpg |
+| `carajillo.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NKM1I7VRK3.jpg |
+| `chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/TKMJJ9D81G.jpg |
+| `teterito.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/CQQMILRZPU.jpg |
+| `jugo-agua.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/HKVEPULXQZ.jpg |
+| `jugo-leche.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/4L8M6ANLZL.jpg |
+| `granizado-chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NOXXUWUBGJ.jpg |
+| `sodas.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/7SKKID2EPP.jpg |
+| `frutal-andina.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/KDLGBUWYK0.jpg |
+| `granizado-cafe.jpg` | WordPress Photo Directory — https://pd.w.org/2024/04/4336618f4e7a28171.67465428-2048x2048.jpg |
+
 ## Grano de café decorativo — licencia MIT
 - `src/assets/deco/grano.png`, del proyecto "Coffee Sun Face" (coffee-shop-landing-page).
 

@@ -30,7 +30,7 @@ const jsonLd = {
   image: new URL('/brand/og.jpg', business.url).href,
   logo: new URL('/brand/icon-512.png', business.url).href,
   hasMenu: new URL('/menu', business.url).href,
-  servesCuisine: ['Café', 'Postres'],
+  servesCuisine: ['Café', 'Bebidas', 'Sánduches'],
   ...(business.whatsapp && { telephone: `+${business.whatsapp}` }),
   address: {
     '@type': 'PostalAddress',

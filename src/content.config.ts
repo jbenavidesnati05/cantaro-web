@@ -34,6 +34,8 @@ const products = defineCollection({
       variants: z.array(variant).optional(),
       allergens: z.array(z.string()).optional(),
       demo: z.boolean().default(false),
+      /** SUPUESTO: producto real de la carta, pero el precio aún es de referencia (pendiente de confirmar). */
+      pricePending: z.boolean().default(false),
     })
     // Nunca se muestra precio 0: si el precio base es 0, debe tener variantes.
     .refine((p) => p.priceCOP > 0 || (p.variants?.length ?? 0) > 0, {

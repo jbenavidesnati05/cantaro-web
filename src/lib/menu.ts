@@ -33,7 +33,9 @@ export async function getMenu(): Promise<MenuSection[]> {
     .map((c) => ({
       ...c,
       products: visible.filter((p) => p.categoryId === c.id).sort(bySort),
-    }));
+    }))
+    // Una categoría sin productos visibles no aparece (ni en la barra ni en la carta).
+    .filter((s) => s.products.length > 0);
 }
 
 export async function getFeatured(limit = 4): Promise<Product[]> {
