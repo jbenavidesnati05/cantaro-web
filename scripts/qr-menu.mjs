@@ -1,13 +1,21 @@
 // Genera los QR de la carta: una tarjeta por mesa (logo + número de mesa + QR) y una general.
 // Uso: npm run qr  →  archivos en print/
 //
-// Las mesas salen de la hoja "Mesas" de carta/carta-cantaro.xlsx (si no existe: Mesa 1–10, Barra 1–2).
+// Las mesas salen de carta/mesas.txt (una por línea).
 // Cada QR abre https://cantaroarte.com/menu?mesa=mesa-3 → la misma carta, con "Mesa 3" visible.
 // La ruta /menu es permanente: cambiar productos o precios NUNCA obliga a reimprimir.
 import fs from 'node:fs';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
-import { readTables } from './carta-excel.mjs';
+
+/** Mesas desde carta/mesas.txt (una por línea; "#" = comentario). Sin archivo: Mesa 1–10, Barra 1–2. */
+function readTables() {
+  const file = 'carta/mesas.txt';
+  const fallback = [...Array.from({ length: 10 }, (_, i) => `Mesa ${i + 1}`), 'Barra 1', 'Barra 2'];
+  if (!fs.existsSync(file)) return fallback;
+  const names = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  return names.length ? names : fallback;
+}
 
 const URL_MENU = 'https://cantaroarte.com/menu';
 const out = 'print';
@@ -74,7 +82,7 @@ await QRCode.toFile(`${out}/qr-carta.png`, URL_MENU, { ...qrOpts, margin: 2, wid
 await card(URL_MENU, null, `${out}/tarjeta-general.png`);
 
 // 2) Una tarjeta por mesa.
-const tables = await readTables();
+const tables = readTables();
 const seen = new Set();
 const made = [];
 for (const t of tables) {

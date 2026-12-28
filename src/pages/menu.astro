@@ -10,11 +10,11 @@ import CategoryNav from '@/components/menu/CategoryNav.astro';
 import CategorySection from '@/components/menu/CategorySection.astro';
 import TodayHours from '@/components/layout/TodayHours.astro';
 import { business } from '@/data/business';
-import { getMenu } from '@/lib/menu';
+import { getMenu, displayPrice } from '@/lib/menu';
 
 const sections = await getMenu();
 const hasDemo = sections.some((s) => s.products.some((p) => p.demo));
-const hasPendingPrices = sections.some((s) => s.products.some((p) => p.pricePending));
+const hasNoPrice = sections.some((s) => s.products.some((p) => displayPrice(p) === null));
 
 const updatedAt = new Intl.DateTimeFormat('es-CO', {
   timeZone: business.timezone,
@@ -57,9 +57,9 @@ const socials = (['instagram', 'facebook', 'tiktok'] as const)
         )
       }
       {
-        !hasDemo && hasPendingPrices && (
+        !hasDemo && hasNoPrice && (
           <p class="mt-3 rounded-xl bg-clay-300/25 px-3 py-2 text-sm text-bark-800" role="note">
-            Precios de referencia: confirma el valor en la barra antes de pedir.
+            Los productos sin precio aquí se consultan en la barra.
           </p>
         )
       }

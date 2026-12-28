@@ -14,3 +14,8 @@ coffee-main/
 coffee-shop-landing-page-main/
 starbucks-3d-animated-site-main/
 cantaro-pack/
+
+# Excel del POS y documentos fuente: tienen costos y márgenes (el repo es público). Solo se publica lo generado.
+carta/pos/
+carta/fuentes/
+~$*

@@ -1,6 +1,7 @@
 [
   { "id": "cafe", "name": "Café", "description": "Café de la casa y bebidas calientes.", "icon": "coffee", "sortOrder": 1 },
-  { "id": "refrescantes", "name": "Bebidas refrescantes", "description": "Jugos, granizados y sodas para refrescar tu sed.", "icon": "cup-soda", "sortOrder": 2 },
-  { "id": "aromaticas", "name": "Aromáticas frutales y herbales", "description": "Para las tardes frías del Valle.", "icon": "leaf", "sortOrder": 3 },
-  { "id": "lonchera", "name": "Lonchera", "description": "Sánduches y bombas para acompañar tu bebida.", "icon": "sandwich", "sortOrder": 4 }
+  { "id": "bebidas-refrescantes", "name": "Bebidas refrescantes", "description": "Jugos, granizados y sodas para refrescar tu sed.", "icon": "cup-soda", "sortOrder": 2 },
+  { "id": "aromaticas", "name": "Aromáticas", "description": "Frutales y herbales, para las tardes frías del Valle.", "icon": "leaf", "sortOrder": 3 },
+  { "id": "lonchera", "name": "Lonchera", "description": "Sánduches y bombas para acompañar tu bebida.", "icon": "sandwich", "sortOrder": 4 },
+  { "id": "postres-y-tortas", "name": "Postres y Tortas", "description": "Pregunta en la barra por los de hoy.", "icon": "cake-slice", "sortOrder": 5 }
 ]

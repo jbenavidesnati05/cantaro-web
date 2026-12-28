@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Badge from './Badge.astro';
 import PriceTag from './PriceTag.astro';
-import { displayPrice, type Product } from '@/lib/menu';
+import { displayPrice, NO_PRICE_LABEL, type Product } from '@/lib/menu';
 import { getAssetImage } from '@/lib/images';
 
 interface Props {
@@ -41,7 +41,7 @@ const image = await getAssetImage(product.image);
     <div class="flex items-start justify-between gap-3">
       <h3 class="text-xl leading-snug font-medium">{product.name}</h3>
       {/* Con variantes y precio base 0, los precios se ven en la lista de variantes. */}
-      {!price.from && <PriceTag value={price.value} muted={soldOut} />}
+      {price && !price.from && <PriceTag value={price.value} muted={soldOut} />}
     </div>
 
     {
@@ -54,6 +54,9 @@ const image = await getAssetImage(product.image);
     }
 
     {product.description && <p class="mt-1.5 leading-relaxed text-bark-600">{product.description}</p>}
+
+    {/* Sin precio en el POS: aviso discreto debajo, para no apretar el nombre. */}
+    {!price && <p class="mt-2 text-sm font-medium text-clay-600">{NO_PRICE_LABEL}</p>}
 
     {
       hasVariants && (

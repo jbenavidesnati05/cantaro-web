@@ -1,0 +1,77 @@
+---
+// Producto en formato tarjeta (foto grande arriba). Alternativa a ProductCard (lista).
+import { Image } from 'astro:assets';
+import Badge from './Badge.astro';
+import PriceTag from './PriceTag.astro';
+import CategoryIcon from '@/components/brand/CategoryIcon.astro';
+import { displayPrice, NO_PRICE_LABEL, type Product } from '@/lib/menu';
+import { getAssetImage } from '@/lib/images';
+
+interface Props {
+  product: Product;
+  icon?: string | undefined;
+}
+const { product, icon } = Astro.props;
+const soldOut = !product.available;
+const price = displayPrice(product);
+const image = await getAssetImage(product.image);
+---
+
+<article
+  class:list={[
+    'flex h-full flex-col overflow-hidden rounded-2xl bg-paper shadow-[0_1px_0_rgb(91_58_33/0.06),0_10px_28px_-14px_rgb(91_58_33/0.3)] ring-1 ring-bark-800/5',
+    soldOut && 'opacity-70',
+  ]}
+  aria-label={soldOut ? `${product.name} (agotado)` : undefined}
+>
+  <div class="relative aspect-square bg-cream-100">
+    {
+      image ? (
+        <Image
+          src={image}
+          alt={product.name}
+          widths={[240, 400, 560]}
+          sizes="(min-width: 640px) 200px, 46vw"
+          loading="lazy"
+          class:list={['absolute inset-0 size-full object-cover', soldOut && 'grayscale']}
+        />
+      ) : (
+        <div class="grid size-full place-items-center bg-[radial-gradient(circle_at_30%_25%,var(--color-cream-50),var(--color-clay-300)_140%)] text-clay-600">
+          <CategoryIcon name={icon} size={52} />
+        </div>
+      )
+    }
+    {
+      (product.featured || soldOut) && (
+        <div class="absolute top-2 left-2">
+          <span class="rounded-full bg-paper/95 shadow-sm">
+            <Badge variant={soldOut ? 'soldout' : 'featured'} />
+          </span>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col p-3 sm:p-4">
+    <h3 class="text-lg leading-snug font-medium">{product.name}</h3>
+    {product.description && <p class="mt-1 line-clamp-3 text-sm leading-relaxed text-bark-600">{product.description}</p>}
+
+    {
+      product.variants && product.variants.length > 0 && (
+        <ul class="mt-2 space-y-0.5 text-sm">
+          {product.variants.map((v) => (
+            <li class="flex justify-between gap-2">
+              <span>{v.name}</span>
+              <PriceTag value={v.priceCOP} size="sm" muted={soldOut} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-auto pt-3">
+      {price && !price.from && <PriceTag value={price.value} muted={soldOut} />}
+      {!price && <span class="text-sm font-medium text-bark-600">{NO_PRICE_LABEL}</span>}
+    </div>
+  </div>
+</article>

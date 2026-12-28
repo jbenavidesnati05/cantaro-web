@@ -11,8 +11,7 @@
     "astro": "astro",
     "brand": "node scripts/brand-assets.mjs",
     "qr": "node scripts/qr-menu.mjs",
-    "carta:plantilla": "node scripts/carta-excel.mjs plantilla",
-    "carta:precios": "node scripts/carta-excel.mjs aplicar"
+    "carta": "node scripts/carta-pos.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",
@@ -29,7 +28,6 @@
     "read-excel-file": "9.3.26",
     "sharp": "^0.35.5",
     "typescript": "^6.0.3",
-    "wrangler": "^4.163.0",
-    "write-excel-file": "4.1.13"
+    "wrangler": "^4.163.0"
   }
 }

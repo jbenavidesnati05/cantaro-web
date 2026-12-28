@@ -21,14 +21,9 @@ con filtro de licencia CC0; recortadas a 640 × 640 en `src/assets/menu/`.
 | Archivo | Fuente (CC0) |
 |---|---|
 | `cafe-espumoso.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/30CA0EE09A.jpg |
-| `carajillo.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NKM1I7VRK3.jpg |
-| `chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/TKMJJ9D81G.jpg |
-| `teterito.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/CQQMILRZPU.jpg |
 | `jugo-agua.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/HKVEPULXQZ.jpg |
 | `jugo-leche.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/4L8M6ANLZL.jpg |
 | `granizado-chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NOXXUWUBGJ.jpg |
-| `sodas.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/7SKKID2EPP.jpg |
-| `frutal-andina.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/KDLGBUWYK0.jpg |
 | `granizado-cafe.jpg` | WordPress Photo Directory — https://pd.w.org/2024/04/4336618f4e7a28171.67465428-2048x2048.jpg |
 
 ## Grano de café decorativo — licencia MIT

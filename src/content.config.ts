@@ -20,27 +20,22 @@ const categories = defineCollection({
 
 const products = defineCollection({
   loader: file('src/content/menu/products.json'),
-  schema: z
-    .object({
-      id: z.string().regex(/^[a-z0-9-]+$/, 'id en kebab-case'),
-      name: z.string().min(1),
-      description: z.string().optional(),
-      priceCOP: z.number().int().nonnegative(),
-      categoryId: z.string(),
-      image: z.string().nullable().optional(),
-      available: z.boolean().default(true),
-      featured: z.boolean().default(false),
-      sortOrder: z.number().int(),
-      variants: z.array(variant).optional(),
-      allergens: z.array(z.string()).optional(),
-      demo: z.boolean().default(false),
-      /** SUPUESTO: producto real de la carta, pero el precio aún es de referencia (pendiente de confirmar). */
-      pricePending: z.boolean().default(false),
-    })
-    // Nunca se muestra precio 0: si el precio base es 0, debe tener variantes.
-    .refine((p) => p.priceCOP > 0 || (p.variants?.length ?? 0) > 0, {
-      message: 'priceCOP es 0 y no hay variantes con precio',
-    }),
+  // Generado por `npm run carta` desde los Excel del POS (carta/pos/). No editar a mano.
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'id en kebab-case'),
+    name: z.string().min(1),
+    description: z.string().optional(),
+    /** null = sin precio en el POS → se muestra "Precio en barra". Nunca se muestra $0. */
+    priceCOP: z.number().int().positive().nullable(),
+    categoryId: z.string(),
+    image: z.string().nullable().optional(),
+    available: z.boolean().default(true),
+    featured: z.boolean().default(false),
+    sortOrder: z.number().int(),
+    variants: z.array(variant).optional(),
+    allergens: z.array(z.string()).optional(),
+    demo: z.boolean().default(false),
+  }),
 });
 
 const artesanias = defineCollection({
@@ -49,8 +44,9 @@ const artesanias = defineCollection({
     id: z.string().regex(/^[a-z0-9-]+$/, 'id en kebab-case'),
     name: z.string().min(1),
     description: z.string().optional(),
-    category: z.enum(['velas', 'esencias', 'textiles', 'ceramica', 'artesanias']),
-    /** null = "Pregunta el precio" (piezas únicas o por encargo). */
+    /** id de src/data/craft-categories.json (generado por `npm run carta`). */
+    category: z.string().regex(/^[a-z0-9-]+$/),
+    /** null = "Pregunta el precio" (sin precio en el POS). */
     priceCOP: z.number().int().positive().nullable(),
     image: z.string().nullable().optional(),
     available: z.boolean().default(true),

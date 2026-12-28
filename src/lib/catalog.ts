@@ -4,26 +4,26 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { showDemo } from './menu';
+import craftCategories from '@/data/craft-categories.json';
 
 export type Craft = CollectionEntry<'artesanias'>['data'];
 export type Workshop = CollectionEntry<'talleres'>['data'];
-export type CraftCategoryId = Craft['category'];
+export type CraftCategory = { id: string; name: string; icon: string; blurb: string; image: string | null; sortOrder: number };
 
-/** `image`: ruta relativa a src/assets (escenas recortadas del banner de marca; reemplazar por fotos reales). */
-export const CRAFT_CATEGORIES: { id: CraftCategoryId; name: string; icon: string; blurb: string; image: string }[] = [
-  { id: 'velas', name: 'Velas', icon: 'flame', blurb: 'De soya, con aromas suaves y hechas en pequeños lotes.', image: 'scenes/vela.jpg' },
-  { id: 'ceramica', name: 'Cerámica', icon: 'amphora', blurb: 'Tazas, materas y figuras pintadas a mano.', image: 'scenes/vasija-ceramica.jpg' },
-  { id: 'esencias', name: 'Esencias', icon: 'droplets', blurb: 'Aromas para tu casa y lámparas para disfrutarlos.', image: 'scenes/lampara-esencias.jpg' },
-  { id: 'textiles', name: 'Textiles', icon: 'spool', blurb: 'Tejidos, bordados y macramé para el hogar.', image: 'scenes/macrame.jpg' },
-  { id: 'artesanias', name: 'Detalles y regalos', icon: 'gift', blurb: 'Libretas, kits y piezas para regalar.', image: 'scenes/regalo.jpg' },
-];
+/**
+ * Categorías de artesanías (las del POS), generadas por `npm run carta` desde carta/web.json.
+ * `image`: ilustración de marca opcional (recorte del banner), ruta relativa a src/assets.
+ */
+export const CRAFT_CATEGORIES: CraftCategory[] = [...(craftCategories as CraftCategory[])].sort((a, b) => a.sortOrder - b.sortOrder);
 
 export async function getCrafts(): Promise<Craft[]> {
   const items = await getCollection('artesanias');
-  return items
-    .map((i) => i.data)
-    .filter((c) => showDemo || !c.demo)
-    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const known = new Set(CRAFT_CATEGORIES.map((c) => c.id));
+  const crafts = items.map((i) => i.data).filter((c) => showDemo || !c.demo);
+  for (const c of crafts) {
+    if (!known.has(c.category)) throw new Error(`Artesanía "${c.id}" apunta a la categoría inexistente "${c.category}"`);
+  }
+  return crafts.sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 /** Talleres futuros (desde hoy, hora de Colombia), ordenados por fecha. */

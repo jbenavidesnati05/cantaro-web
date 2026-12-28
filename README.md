@@ -27,45 +27,32 @@ npm run preview    # sirve dist/ para probar el build
 Todo el contenido está en archivos de datos; no hace falta tocar los componentes.
 Si un archivo tiene un error (falta un campo, precio con letras…), `npm run build` falla y avisa dónde.
 
-### Precios de la carta desde Excel (lo más fácil)
+### Carta y artesanías: salen de los Excel del POS
 
-1. Abre `carta/carta-cantaro.xlsx`. En la hoja **Precios** escribe el valor en la columna **PRECIO REAL**
-   (solo el número: `8000` o `8.000`). En **Disponible** escribe `No` si un producto se acabó.
-2. Guarda el archivo y ejecuta `npm run carta:precios`. Revisa con `npm run dev`.
-3. Publica con `git add -A && git commit -m "carta: precios" && git push`. El QR no cambia.
+La web usa **los mismos Excel con los que se alimenta el POS**. Un solo lugar para productos y precios:
 
-- Si dejas vacío PRECIO REAL, ese producto sigue con el precio de referencia y el aviso en la carta.
-- Si hay un error (precio con letras, o menor a $500 por un cero de menos), no se guarda nada y te dice qué fila revisar.
-- No cambies la columna ID. Para productos nuevos o cambios de nombre/descripción se edita `products.json`
-  y luego `npm run carta:plantilla -- --forzar` vuelve a crear el Excel (¡reescribe precios y mesas del Excel!).
+1. Actualiza las plantillas de importación del POS y cópialas en `carta/pos/`
+   (hoy: `Carta Cantaro - para importar.xlsx` y `Productos Cantaro - para importar.xlsx`).
+2. Ejecuta `npm run carta`. Genera la carta (`/menu`) y el catálogo (`/artesanias`) y muestra un resumen.
+3. Revisa con `npm run dev` y publica con `git add -A && git commit -m "carta: actualización" && git push`. El QR no cambia.
 
-### Carta (`src/content/menu/`)
-- `categories.json`: categorías (nombre, descripción, ícono, orden).
-- `products.json`: productos. Campos útiles:
+Reglas:
+- **Precio venta** vacío o `0` → la web muestra "Precio en barra" (nunca $0). Con precio → se publica tal cual.
+- **Activo = No** → no se publica. Inventario controlado con **Stock 0** → "Agotado".
+- Se publica solo nombre, descripción y precio de venta. **Costo y margen nunca salen del computador**:
+  `carta/pos/` y `carta/fuentes/` están fuera de git (el repositorio es público). No los subas.
+- Notas internas en la descripción ("Se compra por caja…") no se publican.
 
-```json
-{
-  "id": "capuchino",                 // único, en minúsculas y con guiones
-  "name": "Capuchino",
-  "description": "Espresso, leche vaporizada y espuma cremosa.",
-  "priceCOP": 7000,                  // sin puntos ni $
-  "categoryId": "cafes-calientes",
-  "sortOrder": 4,                    // orden dentro de la categoría
-  "image": "photos/capuchino.jpg",   // opcional, ruta dentro de src/assets/
-  "available": false,                // false = se muestra como "Agotado"
-  "featured": true,                  // true = "Recomendado" y aparece en el inicio
-  "variants": [{ "name": "Grande", "priceCOP": 8500 }],
-  "demo": false                      // true = producto de ejemplo
-}
-```
+`carta/web.json` (este sí se sube) decide:
+- qué categorías del POS van a la **carta** y cuáles a **artesanías**, en qué orden, con qué ícono y descripción;
+  una categoría nueva en el POS que no esté aquí **no se publica** y `npm run carta` avisa;
+- `fotos`: id del producto → foto en `src/assets/`. Sin foto, la tarjeta va sin imagen;
+- `recomendados`: productos que salen como "Recomendado" y en el inicio.
 
-- **Agotar un producto:** `"available": false`. **Recomendarlo:** `"featured": true`.
-- **Precio por confirmar:** `"pricePending": true` muestra en la carta el aviso "Precios de referencia".
-  Cuando el precio sea el definitivo, quita esa línea (o ponla en `false`).
-- Si el precio base es `0`, debe tener `variants` (se muestra "desde …").
+Los archivos `src/content/menu/*.json`, `src/content/artesanias/products.json` y `src/data/craft-categories.json`
+se generan: no se editan a mano (se sobrescriben en el próximo `npm run carta`).
 
-### Artesanías y talleres
-- `src/content/artesanias/products.json` — `"priceCOP": null` muestra "Pregunta el precio".
+### Talleres
 - `src/content/talleres/workshops.json` — fecha `"YYYY-MM-DD"`, hora `"HH:MM"`. Los talleres pasados dejan de verse en la siguiente publicación.
 
 ### Datos del negocio (`src/data/business.ts`)
@@ -78,7 +65,7 @@ Astro las optimiza solo (WebP, varios tamaños). Las imágenes de terceros se re
 
 ## Código QR de la carta
 
-Las mesas se escriben en la hoja **Mesas** de `carta/carta-cantaro.xlsx` (una por fila: `Mesa 1`, `Barra 1`, `Terraza`…).
+Las mesas se escriben en `carta/mesas.txt` (una por línea: `Mesa 1`, `Barra 1`, `Terraza`…).
 Luego `npm run qr` genera en `print/`:
 - `mesas/<mesa>.png`: una tarjeta A6 (10,5 × 14,8 cm a 300 ppp) por mesa, con logo, número de mesa y QR.
 - `imprimir-mesas.html`: ábrelo en el navegador → Ctrl+P → A4, márgenes "Ninguno", escala 100 %. Salen 4 tarjetas por hoja.
@@ -114,11 +101,11 @@ se publican con el aviso "de ejemplo". Cuando la información real esté cargada
 - [x] Número de WhatsApp (+57 310 3831420).
 - [ ] Dirección exacta, enlace de Google Maps y coordenadas (hoy son supuestos).
 - [ ] Horarios reales (hoy son supuestos: martes a domingo).
-- [x] Carta real: productos y descripciones (desde `CARTA CANTARO.docx`, 28 dic 2026).
-- [ ] **Precios reales de la carta**: hoy son de referencia (`"pricePending": true` en `products.json`).
-- [ ] Postres y tortas: la carta los nombra pero aún no tiene productos.
-- [ ] Fotos de la lonchera (sánduches y bombas) y del agua: hoy esas tarjetas van sin foto.
-- [ ] Catálogo real de artesanías y calendario real de talleres.
+- [x] Carta real y catálogo de artesanías con precios, generados desde los Excel del POS (`npm run carta`).
+- [ ] **Precios de la carta (cafetería)**: en el Excel del POS están en 0 → hoy se ve "Precio en barra".
+- [ ] Postres y tortas: en el POS hay un solo producto genérico ("Postre o torta").
+- [ ] Fotos reales de la carta y de las artesanías: hoy solo 6 bebidas tienen foto de referencia; el resto va sin foto.
+- [ ] Calendario real de talleres.
 - [ ] Respuestas de preguntas frecuentes marcadas `// SUPUESTO` (medios de pago, reservas…).
 - [ ] Fotos reales del local, productos y talleres (reemplazan las de Unsplash y los recortes del banner).
 - [ ] Logo en SVG o PNG con fondo transparente (para favicon e ícono más nítidos).

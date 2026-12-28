@@ -1,13 +1,16 @@
 ---
 import CategoryIcon from '@/components/brand/CategoryIcon.astro';
 import ProductCard from './ProductCard.astro';
+import ProductTile from './ProductTile.astro';
 import EmptyState from './EmptyState.astro';
 import type { MenuSection } from '@/lib/menu';
 
 interface Props {
   section: MenuSection;
+  /** "list" = fila con foto pequeña; "cards" = cuadrícula de tarjetas con foto grande. */
+  layout?: 'list' | 'cards';
 }
-const { section } = Astro.props;
+const { section, layout = 'list' } = Astro.props;
 ---
 
 <section id={section.id} aria-labelledby={`${section.id}-title`} class="scroll-mt-24">
@@ -22,7 +25,15 @@ const { section } = Astro.props;
   </div>
 
   {
-    section.products.length > 0 ? (
+    section.products.length > 0 && layout === 'cards' ? (
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {section.products.map((p) => (
+          <li>
+            <ProductTile product={p} icon={section.icon} />
+          </li>
+        ))}
+      </ul>
+    ) : section.products.length > 0 ? (
       <ul class="space-y-3">
         {section.products.map((p) => (
           <li>

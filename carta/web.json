@@ -1,0 +1,32 @@
+{
+  "_ayuda": "Configuración de la web. Los productos y precios salen de los Excel del POS en carta/pos/ (npm run carta). Aquí solo se decide dónde va cada categoría del POS, sus íconos, las fotos y los recomendados. Las categorías se muestran en este orden.",
+
+  "carta": {
+    "Café": { "icono": "coffee", "descripcion": "Café de la casa y bebidas calientes." },
+    "Bebidas refrescantes": { "icono": "cup-soda", "descripcion": "Jugos, granizados y sodas para refrescar tu sed." },
+    "Aromáticas": { "icono": "leaf", "descripcion": "Frutales y herbales, para las tardes frías del Valle." },
+    "Lonchera": { "icono": "sandwich", "descripcion": "Sánduches y bombas para acompañar tu bebida." },
+    "Postres y Tortas": { "icono": "cake-slice", "descripcion": "Pregunta en la barra por los de hoy." }
+  },
+
+  "artesanias": {
+    "Objetos en concreto": { "icono": "amphora", "descripcion": "Floreros, candelabros, cofres y figuras pintadas a mano.", "imagen": "scenes/vasija-ceramica.jpg" },
+    "Materas 3D": { "icono": "sprout", "descripcion": "Materas para tus plantas, en formas y colores distintos.", "imagen": "scenes/matera-hojas.jpg" },
+    "Esencias": { "icono": "droplets", "descripcion": "Aceites esenciales, humidificadores y difusores para tu casa.", "imagen": "scenes/lampara-esencias.jpg" },
+    "Bisutería": { "icono": "gem", "descripcion": "Collares y aretes de mostacilla, miyuki y bolas." },
+    "Detalles": { "icono": "flame", "descripcion": "Velas y pequeños detalles para regalar.", "imagen": "scenes/vela.jpg" },
+    "Carnaval": { "icono": "party-popper", "descripcion": "Todo para el carnaval: cariocas, maquillaje y camisetas." }
+  },
+
+  "fotos": {
+    "_ayuda": "id del producto → ruta dentro de src/assets/. Sin foto, la tarjeta se muestra sin imagen (mejor que una foto que no se parece).",
+    "cafe-negro": "photos/cafe-negro.jpg",
+    "cafe-espumoso": "menu/cafe-espumoso.jpg",
+    "jugo-natural-en-agua": "menu/jugo-agua.jpg",
+    "jugo-natural-en-leche": "menu/jugo-leche.jpg",
+    "granizado-cafe": "menu/granizado-cafe.jpg",
+    "granizado-chocolate": "menu/granizado-chocolate.jpg"
+  },
+
+  "recomendados": ["cafe-espumoso", "granizado-cafe", "jugo-natural-en-leche", "granizado-chocolate"]
+}

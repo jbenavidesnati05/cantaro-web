@@ -46,9 +46,16 @@ export async function getFeatured(limit = 4): Promise<Product[]> {
     .slice(0, limit);
 }
 
-/** Precio a mostrar: el base, o el menor de las variantes ("desde"). */
-export function displayPrice(p: Product): { value: number; from: boolean } {
+/**
+ * Precio a mostrar: el base, o el menor de las variantes ("desde").
+ * null = el POS no tiene precio → la interfaz muestra "Precio en barra" (nunca $0).
+ */
+export function displayPrice(p: Product): { value: number; from: boolean } | null {
+  if (p.priceCOP !== null) return { value: p.priceCOP, from: false };
   const variantPrices = p.variants?.map((v) => v.priceCOP) ?? [];
-  if (p.priceCOP > 0) return { value: p.priceCOP, from: false };
-  return { value: Math.min(...variantPrices), from: true };
+  if (variantPrices.length > 0) return { value: Math.min(...variantPrices), from: true };
+  return null;
 }
+
+/** Texto cuando un producto no tiene precio publicado. */
+export const NO_PRICE_LABEL = 'Precio en barra';

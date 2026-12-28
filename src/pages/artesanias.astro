@@ -16,20 +16,19 @@ const groups = (
   )
 ).filter((g) => g.items.length > 0);
 const hasDemo = crafts.some((c) => c.demo);
-const tones = ['bg-clay-500/12 text-clay-600', 'bg-leaf-500/15 text-olive-700', 'bg-clay-300/35 text-bark-800', 'bg-olive-900 text-cream-50', 'bg-cream-100 text-clay-600'];
 ---
 
 <PageLayout
   title="Artesanías"
-  description="Velas, esencias, textiles y cerámica hechos a mano en Cántaro, Sibundoy. Encuentra un detalle para tu casa o para regalar."
+  description="Objetos en concreto, materas, esencias, bisutería y detalles en Cántaro, Sibundoy. Precios y disponibilidad para tu casa o para regalar."
 >
   <PageHero
     eyebrow="Tienda artesanal"
     title="Objetos hechos con las manos"
     highlight="las manos"
-    intro="Velas, esencias, textiles y cerámica en pequeñas cantidades. Todas las piezas están en el local; pregúntanos por WhatsApp si quieres apartar una."
+    intro="Objetos en concreto, materas, esencias y bisutería en pocas cantidades. Todo está en el local; pregúntanos por WhatsApp si quieres apartar algo."
     image={bodegon}
-    imageAlt="Bodegón con velas, cerámica pintada, esencias y macramé"
+    imageAlt="Ilustración de un bodegón con velas, cerámica, esencias y plantas"
   >
     <nav aria-label="Categorías de artesanías" class="mt-8 flex flex-wrap gap-2">
       {
@@ -53,7 +52,7 @@ const tones = ['bg-clay-500/12 text-clay-600', 'bg-leaf-500/15 text-olive-700', 
     }
 
     {
-      groups.map((g, gi) => (
+      groups.map((g) => (
         <section id={g.id} class="grid scroll-mt-28 gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10" aria-labelledby={`${g.id}-t`}>
           {/* Imagen de la categoría (fija al hacer scroll en escritorio) */}
           <div class="lg:sticky lg:top-28 lg:self-start">
@@ -74,44 +73,34 @@ const tones = ['bg-clay-500/12 text-clay-600', 'bg-leaf-500/15 text-olive-700', 
             </div>
           </div>
 
-          <ul class="grid content-start gap-4 sm:grid-cols-2">
+          {/* Lista compacta (el catálogo tiene muchos productos): nombre y precio en una fila, botón de WhatsApp. */}
+          <ul class="grid content-start gap-2.5 sm:grid-cols-2">
             {g.items.map((item) => {
               const price = formatCOP(item.priceCOP);
               const wa = waLink(`¡Hola, Cántaro! Me interesa "${item.name}". ¿Está disponible?`);
               return (
-                <li class="reveal">
-                  <article class="flex h-full flex-col rounded-[2rem] bg-paper p-6 shadow-[0_18px_40px_-30px_rgb(91_58_33/0.5)] ring-1 ring-bark-800/5">
-                    {/* Sin fotos reales todavía: ícono de la categoría. Reemplazar por <Image> cuando existan. */}
-                    <div class="flex items-start gap-4">
-                      <span class:list={['grid size-14 shrink-0 place-items-center rounded-2xl', tones[gi % tones.length]]} aria-hidden="true">
-                        <Icon name={g.icon} size={26} />
-                      </span>
-                      <div class="min-w-0">
-                        {item.featured && (
-                          <span class="mb-1 inline-block rounded-full bg-clay-500/12 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-clay-600 uppercase">Favorito</span>
-                        )}
-                        <h3 class="text-2xl leading-tight font-medium">{item.name}</h3>
-                      </div>
-                    </div>
-                    {item.description && <p class="mt-2 flex-1 text-bark-600">{item.description}</p>}
-                    <div class="mt-5 flex items-center justify-between gap-3">
-                      <p class:list={['font-semibold', price ? 'text-lg text-clay-600' : 'text-bark-600']}>
+                <li>
+                  <article class:list={['flex h-full items-center gap-3 rounded-2xl bg-paper py-3 pr-2 pl-4 ring-1 ring-bark-800/5 shadow-[0_10px_24px_-20px_rgb(91_58_33/0.5)]', !item.available && 'opacity-70']}>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="text-lg leading-snug font-medium">{item.name}</h3>
+                      {item.description && <p class="mt-0.5 text-sm text-bark-600">{item.description}</p>}
+                      <p class:list={['mt-0.5 font-semibold tabular-nums', price ? 'text-clay-600' : 'text-sm text-bark-600']}>
                         {price ?? 'Pregunta el precio'}
+                        {!item.available && <span class="ml-2 text-sm font-semibold text-bark-600">· Agotado</span>}
                       </p>
-                      {!item.available && <span class="text-sm font-semibold text-bark-600">Agotado</span>}
-                      {item.available && wa && (
-                        <a
-                          href={wa}
-                          target="_blank"
-                          rel="noopener"
-                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-olive-900 ring-1 ring-olive-900/20 transition hover:bg-olive-900 hover:text-cream-50"
-                          aria-label={`Preguntar por ${item.name} en WhatsApp`}
-                        >
-                          Preguntar
-                          <Icon name="arrow-up-right" size={16} />
-                        </a>
-                      )}
                     </div>
+                    {item.available && wa && (
+                      <a
+                        href={wa}
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold text-olive-900 ring-1 ring-olive-900/20 transition hover:bg-olive-900 hover:text-cream-50"
+                        aria-label={`Preguntar por ${item.name} en WhatsApp`}
+                      >
+                        Preguntar
+                        <Icon name="arrow-up-right" size={16} />
+                      </a>
+                    )}
                   </article>
                 </li>
               );

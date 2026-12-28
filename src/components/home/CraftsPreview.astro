@@ -6,8 +6,8 @@ import { CRAFT_CATEGORIES } from '@/lib/catalog';
 import { getAssetImage } from '@/lib/images';
 
 const cards = await Promise.all(CRAFT_CATEGORIES.map(async (c) => ({ ...c, img: await getAssetImage(c.image) })));
-// Galería asimétrica en escritorio: 2 grandes arriba, 3 abajo.
-const spans = ['lg:col-span-3 lg:aspect-[16/11]', 'lg:col-span-3 lg:aspect-[16/11]', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
+// Galería asimétrica en escritorio: 2 grandes arriba y el resto en filas de 3.
+const spans = ['lg:col-span-3 lg:aspect-[16/11]', 'lg:col-span-3 lg:aspect-[16/11]', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3'];
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28" aria-labelledby="artesanias-title">
