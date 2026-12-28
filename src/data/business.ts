@@ -45,22 +45,22 @@ export const business: Business = {
   socialEmail: 'redes@cantaroarte.com',
   whatsapp: '573103831420', // +57 310 3831420 (confirmado por el dueño)
   address: {
-    street: 'Centro, cerca al parque principal', // SUPUESTO — dirección exacta pendiente
+    street: 'Calle 17', // Confirmado por el dueño con el pin de Google Maps (28 dic 2026); sin número de casa
     locality: 'Sibundoy',
     region: 'Putumayo',
     country: 'CO',
   },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sibundoy%2C%20Putumayo', // SUPUESTO — enlace al punto exacto pendiente
-  geo: { lat: 1.2033, lng: -76.9192 }, // SUPUESTO — centro aproximado de Sibundoy
-  // SUPUESTO — horarios pendientes de confirmar
+  mapsUrl: 'https://maps.app.goo.gl/Ue8XVo34QmbeKyzE8', // pin del local enviado por el dueño
+  geo: { lat: 1.203758, lng: -76.916256 }, // del pin de Google Maps
+  // Confirmado por el dueño (28 dic 2026): lunes a domingo, 9:00 a 19:00.
   hours: {
-    mon: null,
-    tue: { open: '08:00', close: '19:00' },
-    wed: { open: '08:00', close: '19:00' },
-    thu: { open: '08:00', close: '19:00' },
-    fri: { open: '08:00', close: '20:00' },
-    sat: { open: '09:00', close: '20:00' },
-    sun: { open: '09:00', close: '18:00' },
+    mon: { open: '09:00', close: '19:00' },
+    tue: { open: '09:00', close: '19:00' },
+    wed: { open: '09:00', close: '19:00' },
+    thu: { open: '09:00', close: '19:00' },
+    fri: { open: '09:00', close: '19:00' },
+    sat: { open: '09:00', close: '19:00' },
+    sun: { open: '09:00', close: '19:00' },
   },
   social: {
     facebook: 'https://facebook.com/cantaroarte',
