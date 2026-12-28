@@ -104,6 +104,9 @@ const byNorm = (list) => Object.fromEntries(list.map((k) => [norm(k), k]));
 const menuMap = byNorm(menuCats);
 const craftMap = byNorm(craftCats);
 const fotos = config.fotos ?? {};
+const porPalabra = Object.entries(config.fotosPorPalabra ?? {}).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [norm(k), v]);
+const craftImage = (id, name, cat) =>
+  fotos[id] ?? porPalabra.find(([k]) => norm(name).startsWith(k))?.[1] ?? config.artesanias[cat].imagen ?? undefined;
 const featured = new Set(config.recomendados ?? []);
 const ignored = new Set((config.ignorar ?? []).map(norm));
 
@@ -157,7 +160,7 @@ for (const r of rows) {
       category: slugify(craftCat),
       priceCOP: r.price,
       sortOrder: nextOrder(craftCat),
-      ...(fotos[id] && { image: fotos[id] }),
+      ...(craftImage(id, r.name, craftCat) && { image: craftImage(id, r.name, craftCat) }),
       ...(featured.has(id) && { featured: true }),
       ...(r.soldOut && { available: false }),
     });
@@ -205,8 +208,9 @@ writeList('src/data/craft-categories.json', craftCategories);
 // 4) Resumen.
 for (const w of warnings) console.warn('⚠', w);
 const noPrice = (l) => l.filter((p) => p.priceCOP === null).length;
+const noPhoto = (l) => l.filter((p) => !p.image).length;
 const summary = (l, cats, key) => cats.map((c) => `${c.name} ${l.filter((p) => p[key] === c.id).length}`).join(' · ');
-console.log(`✔ Carta: ${menu.length} productos (${summary(menu, menuCategories, 'categoryId')}); ${noPrice(menu)} sin precio → "Precio en barra".`);
-console.log(`✔ Artesanías: ${crafts.length} productos (${summary(crafts, craftCategories, 'category')}); ${noPrice(crafts)} sin precio.`);
+console.log(`✔ Carta: ${menu.length} productos (${summary(menu, menuCategories, 'categoryId')}); ${noPrice(menu)} sin precio → "Precio en barra"; ${noPhoto(menu)} sin foto.`);
+console.log(`✔ Artesanías: ${crafts.length} productos (${summary(crafts, craftCategories, 'category')}); ${noPrice(crafts)} sin precio; ${noPhoto(crafts)} sin foto.`);
 if (inactive) console.log(`  ${inactive} producto(s) con Activo = No no se publican.`);
 console.log('  Revisa con npm run dev y publica con git add -A && git commit -m "carta: actualización" && git push');

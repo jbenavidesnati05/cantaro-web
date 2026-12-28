@@ -46,7 +46,8 @@ Reglas:
 `carta/web.json` (este sí se sube) decide:
 - qué categorías del POS van a la **carta** y cuáles a **artesanías**, en qué orden, con qué ícono y descripción;
   una categoría nueva en el POS que no esté aquí **no se publica** y `npm run carta` avisa;
-- `fotos`: id del producto → foto en `src/assets/`. Sin foto, la tarjeta va sin imagen;
+- `fotos`: id del producto → foto en `src/assets/`. Sin foto, la tarjeta muestra el ícono de la categoría;
+- `fotosPorPalabra` (artesanías): si el nombre empieza por esa palabra usa esa foto; si no, la imagen de la categoría;
 - `recomendados`: productos que salen como "Recomendado" y en el inicio.
 
 Los archivos `src/content/menu/*.json`, `src/content/artesanias/products.json` y `src/data/craft-categories.json`
@@ -103,7 +104,8 @@ se publican con el aviso "de ejemplo". Cuando la información real esté cargada
 - [ ] Horarios reales (hoy son supuestos: martes a domingo).
 - [x] Carta real y catálogo de artesanías con precios reales, generados desde la exportación del POS (`npm run carta`).
 - [ ] Postres y tortas: en el POS hay un solo producto genérico ("Postre o torta").
-- [ ] Fotos reales de la carta y de las artesanías: hoy solo 6 bebidas tienen foto de referencia; el resto va sin foto.
+- [ ] Fotos reales de la carta y de las artesanías: hoy son fotos ilustrativas CC0 (ver `CREDITS.md`). Para cambiar una, guarda la foto real en `src/assets/` y apunta a ella en `carta/web.json`.
+- [ ] Foto del agua en botella (hoy va con el ícono).
 - [ ] Calendario real de talleres.
 - [ ] Respuestas de preguntas frecuentes marcadas `// SUPUESTO` (medios de pago, reservas…).
 - [ ] Fotos reales del local, productos y talleres (reemplazan las de Unsplash y los recortes del banner).

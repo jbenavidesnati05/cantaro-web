@@ -25,6 +25,45 @@ con filtro de licencia CC0; recortadas a 640 × 640 en `src/assets/menu/`.
 | `jugo-leche.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/4L8M6ANLZL.jpg |
 | `granizado-chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NOXXUWUBGJ.jpg |
 | `granizado-cafe.jpg` | WordPress Photo Directory — https://pd.w.org/2024/04/4336618f4e7a28171.67465428-2048x2048.jpg |
+| `carajillo.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/NKM1I7VRK3.jpg |
+| `chocolate.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/TKMJJ9D81G.jpg |
+| `sodas.jpg` | StockSnap — https://cdn.stocksnap.io/img-thumbs/960w/7SKKID2EPP.jpg |
+
+## Fotos ilustrativas de la carta y de las artesanías — WordPress Photo Directory (CC0)
+Fotos de referencia (28 dic 2026), **no son productos de Cántaro**; la web lo avisa ("Las fotos son ilustrativas").
+Fuente: [wordpress.org/photos](https://wordpress.org/photos/), todas con licencia CC0. Recortadas a 640 × 640 en `src/assets/`.
+
+| Archivo (en `src/assets/`) | Foto original |
+|---|---|
+| `menu/agua-de-panela.jpg` | https://wordpress.org/photos/photo/2976ae9829/ |
+| `menu/aromatica-clasica.jpg` | https://wordpress.org/photos/photo/9216abf8e3/ |
+| `menu/aromatica-frutal.jpg` | https://wordpress.org/photos/photo/69965a6a01/ |
+| `menu/cerveza-1.jpg` | https://wordpress.org/photos/photo/250679fab0/ |
+| `menu/cerveza-2.jpg` | https://wordpress.org/photos/photo/8136895762/ |
+| `menu/empanada-criolla.jpg` | https://wordpress.org/photos/photo/1186b1ef01/ |
+| `menu/empanada-queso.jpg` | https://wordpress.org/photos/photo/926b1fb03b/ |
+| `menu/torta-queso.jpg` | https://wordpress.org/photos/photo/2726a12c54/ |
+| `menu/sanduche-1.jpg` | https://wordpress.org/photos/photo/2256b1fa2d/ |
+| `menu/sanduche-2.jpg` | https://wordpress.org/photos/photo/1526afdee2/ |
+| `menu/sanduche-3.jpg` | https://wordpress.org/photos/photo/8766ac0f65/ |
+| `menu/postre.jpg` | https://wordpress.org/photos/photo/796aacf5df/ |
+| `crafts/florero.jpg` | https://wordpress.org/photos/photo/6766ade860/ |
+| `crafts/matera.jpg` | https://wordpress.org/photos/photo/6186b17603/ |
+| `crafts/maceta.jpg` | https://wordpress.org/photos/photo/5186af2795/ |
+| `crafts/cuenco.jpg` | https://wordpress.org/photos/photo/6316b18466/ |
+| `crafts/incienso.jpg` | https://wordpress.org/photos/photo/2736aad224/ |
+| `crafts/pesebre.jpg` | https://wordpress.org/photos/photo/7926763842/ |
+| `crafts/difusor.jpg` | https://wordpress.org/photos/photo/5746876765/ |
+| `crafts/bruma.jpg` | https://wordpress.org/photos/photo/4126876778/ |
+| `crafts/mostacilla.jpg` | https://wordpress.org/photos/photo/1176a19721/ |
+| `crafts/collar-bolas.jpg` | https://wordpress.org/photos/photo/5626a0d36d/ |
+| `crafts/aretes.jpg` | https://wordpress.org/photos/photo/1146a19717/ |
+| `crafts/bisuteria.jpg` | https://wordpress.org/photos/photo/1096a1ee9e/ |
+| `crafts/velas.jpg` | https://wordpress.org/photos/photo/2796b283c6/ |
+| `crafts/parafina.jpg` | https://wordpress.org/photos/photo/2406ae01df/ |
+| `crafts/cosmeticos.jpg` | https://wordpress.org/photos/photo/3865bfd4dd/ |
+| `crafts/camiseta.jpg` | https://wordpress.org/photos/photo/759698c27d/ |
+| `crafts/carnaval.jpg` | https://wordpress.org/photos/photo/723657a874/ |
 
 ## Grano de café decorativo — licencia MIT
 - `src/assets/deco/grano.png`, del proyecto "Coffee Sun Face" (coffee-shop-landing-page).

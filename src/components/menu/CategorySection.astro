@@ -10,7 +10,7 @@ interface Props {
   /** "list" = fila con foto pequeña; "cards" = cuadrícula de tarjetas con foto grande. */
   layout?: 'list' | 'cards';
 }
-const { section, layout = 'list' } = Astro.props;
+const { section, layout = 'cards' } = Astro.props;
 ---
 
 <section id={section.id} aria-labelledby={`${section.id}-title`} class="scroll-mt-24">

@@ -12,7 +12,19 @@ import bodegon from '@/assets/scenes/bodegon-artesanal.jpg';
 const crafts = await getCrafts();
 const groups = (
   await Promise.all(
-    CRAFT_CATEGORIES.map(async (c) => ({ ...c, img: await getAssetImage(c.image), items: crafts.filter((i) => i.category === c.id) })),
+    CRAFT_CATEGORIES.map(async (c) => ({
+      ...c,
+      img: await getAssetImage(c.image),
+      items: await Promise.all(
+        crafts
+          .filter((i) => i.category === c.id)
+          .map(async (i) => {
+            // "Florero Nova - Blanco + efecto P" → nombre "Florero Nova" y variante "Blanco + efecto P".
+            const [title, ...rest] = i.name.split(' - ');
+            return { ...i, title: title!, variant: rest.join(' - '), img: await getAssetImage(i.image) };
+          }),
+      ),
+    })),
   )
 ).filter((g) => g.items.length > 0);
 const hasDemo = crafts.some((c) => c.demo);
@@ -51,9 +63,13 @@ const hasDemo = crafts.some((c) => c.demo);
       )
     }
 
+    <p class="rounded-2xl bg-clay-300/25 px-4 py-3 text-bark-800" role="note">
+      Las fotos son ilustrativas: poco a poco subiremos las de nuestras piezas. Pregúntanos por WhatsApp y te mandamos fotos reales.
+    </p>
+
     {
       groups.map((g) => (
-        <section id={g.id} class="grid scroll-mt-28 gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10" aria-labelledby={`${g.id}-t`}>
+        <section id={g.id} class="grid scroll-mt-28 gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-10" aria-labelledby={`${g.id}-t`}>
           {/* Imagen de la categoría (fija al hacer scroll en escritorio) */}
           <div class="lg:sticky lg:top-28 lg:self-start">
             <div class="reveal group relative flex aspect-[16/10] items-end overflow-hidden rounded-[2rem] bg-bark-800 lg:aspect-[4/5]">
@@ -73,34 +89,51 @@ const hasDemo = crafts.some((c) => c.demo);
             </div>
           </div>
 
-          {/* Lista compacta (el catálogo tiene muchos productos): nombre y precio en una fila, botón de WhatsApp. */}
-          <ul class="grid content-start gap-2.5 sm:grid-cols-2">
+          {/* Tarjetas con foto ilustrativa, nombre, precio y botón de WhatsApp. */}
+          <ul class="grid content-start grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3">
             {g.items.map((item) => {
               const price = formatCOP(item.priceCOP);
               const wa = waLink(`¡Hola, Cántaro! Me interesa "${item.name}". ¿Está disponible?`);
               return (
                 <li>
-                  <article class:list={['flex h-full items-center gap-3 rounded-2xl bg-paper py-3 pr-2 pl-4 ring-1 ring-bark-800/5 shadow-[0_10px_24px_-20px_rgb(91_58_33/0.5)]', !item.available && 'opacity-70']}>
-                    <div class="min-w-0 flex-1">
-                      <h3 class="text-lg leading-snug font-medium">{item.name}</h3>
-                      {item.description && <p class="mt-0.5 text-sm text-bark-600">{item.description}</p>}
-                      <p class:list={['mt-0.5 font-semibold tabular-nums', price ? 'text-clay-600' : 'text-sm text-bark-600']}>
-                        {price ?? 'Pregunta el precio'}
-                        {!item.available && <span class="ml-2 text-sm font-semibold text-bark-600">· Agotado</span>}
-                      </p>
+                  <article class:list={['flex h-full flex-col overflow-hidden rounded-2xl bg-paper ring-1 ring-bark-800/5 shadow-[0_10px_24px_-18px_rgb(91_58_33/0.5)]', !item.available && 'opacity-70']}>
+                    <div class="relative aspect-square bg-cream-100">
+                      {item.img ? (
+                        <Image
+                          src={item.img}
+                          alt=""
+                          widths={[240, 400]}
+                          sizes="(min-width: 1024px) 13rem, (min-width: 640px) 30vw, 46vw"
+                          loading="lazy"
+                          class:list={['absolute inset-0 size-full object-cover', !item.available && 'grayscale']}
+                        />
+                      ) : (
+                        <div class="grid size-full place-items-center text-clay-600">
+                          <Icon name={g.icon} size={44} />
+                        </div>
+                      )}
                     </div>
-                    {item.available && wa && (
-                      <a
-                        href={wa}
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold text-olive-900 ring-1 ring-olive-900/20 transition hover:bg-olive-900 hover:text-cream-50"
-                        aria-label={`Preguntar por ${item.name} en WhatsApp`}
-                      >
-                        Preguntar
-                        <Icon name="arrow-up-right" size={16} />
-                      </a>
-                    )}
+                    <div class="flex flex-1 flex-col p-3">
+                      <h3 class="text-base leading-snug font-medium sm:text-lg">{item.title}</h3>
+                      {item.variant && <p class="mt-0.5 text-sm text-bark-600">{item.variant}</p>}
+                      {item.description && <p class="mt-1 line-clamp-3 text-sm text-bark-600">{item.description}</p>}
+                      <p class:list={['mt-auto pt-2 font-semibold tabular-nums', price ? 'text-clay-600' : 'text-sm text-bark-600']}>
+                        {price ?? 'Pregunta el precio'}
+                        {!item.available && <span class="ml-1 text-sm font-semibold text-bark-600">· Agotado</span>}
+                      </p>
+                      {item.available && wa && (
+                        <a
+                          href={wa}
+                          target="_blank"
+                          rel="noopener"
+                          class="mt-2 inline-flex min-h-11 items-center justify-center gap-1 rounded-full text-sm font-semibold text-olive-900 ring-1 ring-olive-900/20 transition hover:bg-olive-900 hover:text-cream-50"
+                          aria-label={`Preguntar por ${item.name} en WhatsApp`}
+                        >
+                          Preguntar
+                          <Icon name="arrow-up-right" size={16} />
+                        </a>
+                      )}
+                    </div>
                   </article>
                 </li>
               );

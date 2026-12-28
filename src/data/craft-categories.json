@@ -2,7 +2,7 @@
   { "id": "objetos-en-concreto", "name": "Objetos en concreto", "icon": "amphora", "blurb": "Floreros, candelabros, cofres y figuras pintadas a mano.", "image": "scenes/vasija-ceramica.jpg", "sortOrder": 1 },
   { "id": "materas-3d", "name": "Materas 3D", "icon": "sprout", "blurb": "Materas para tus plantas, en formas y colores distintos.", "image": "scenes/matera-hojas.jpg", "sortOrder": 2 },
   { "id": "esencias", "name": "Esencias", "icon": "droplets", "blurb": "Aceites esenciales, humidificadores y difusores para tu casa.", "image": "scenes/lampara-esencias.jpg", "sortOrder": 3 },
-  { "id": "bisuteria", "name": "Bisutería", "icon": "gem", "blurb": "Collares y aretes de mostacilla, miyuki y bolas.", "image": null, "sortOrder": 4 },
+  { "id": "bisuteria", "name": "Bisutería", "icon": "gem", "blurb": "Collares y aretes de mostacilla, miyuki y bolas.", "image": "crafts/bisuteria.jpg", "sortOrder": 4 },
   { "id": "detalles", "name": "Detalles", "icon": "flame", "blurb": "Velas y pequeños detalles para regalar.", "image": "scenes/vela.jpg", "sortOrder": 5 },
-  { "id": "carnaval", "name": "Carnaval", "icon": "party-popper", "blurb": "Todo para el carnaval: cariocas, maquillaje y camisetas.", "image": null, "sortOrder": 6 }
+  { "id": "carnaval", "name": "Carnaval", "icon": "party-popper", "blurb": "Todo para el carnaval: cariocas, maquillaje y camisetas.", "image": "crafts/carnaval.jpg", "sortOrder": 6 }
 ]

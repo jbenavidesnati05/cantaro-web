@@ -30,7 +30,7 @@ const socials = (['instagram', 'facebook', 'tiktok'] as const)
 
 <BaseLayout
   title="La carta"
-  description={`Carta de ${business.shortName} en ${business.address.locality}: café, bebidas refrescantes, aromáticas y lonchera. Mira los precios y pide en la barra.`}
+  description={`Carta de ${business.shortName} en ${business.address.locality}: café, aromáticas, jugos, granizados, sánduches y empanadas. Mira los precios y pide en la barra.`}
   bodyClass="pb-20"
 >
   <header class="bg-olive-900 text-cream-50">
@@ -56,13 +56,10 @@ const socials = (['instagram', 'facebook', 'tiktok'] as const)
           </p>
         )
       }
-      {
-        !hasDemo && hasNoPrice && (
-          <p class="mt-3 rounded-xl bg-clay-300/25 px-3 py-2 text-sm text-bark-800" role="note">
-            Los productos sin precio aquí se consultan en la barra.
-          </p>
-        )
-      }
+      <p class="mt-3 rounded-xl bg-clay-300/25 px-3 py-2 text-sm text-bark-800" role="note">
+        Las fotos son ilustrativas: pronto verás las de nuestros productos.
+        {!hasDemo && hasNoPrice && ' Los productos sin precio se consultan en la barra.'}
+      </p>
     </div>
 
     <CategoryNav sections={sections} />
