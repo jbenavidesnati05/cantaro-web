@@ -20,12 +20,12 @@ const categories = defineCollection({
 
 const products = defineCollection({
   loader: file('src/content/menu/products.json'),
-  // Generado por `npm run carta` desde los Excel del POS (carta/pos/). No editar a mano.
+  // Se edita desde el panel /admin (cada guardado es un commit). Evita editarlo a mano.
   schema: z.object({
     id: z.string().regex(/^[a-z0-9-]+$/, 'id en kebab-case'),
     name: z.string().min(1),
     description: z.string().optional(),
-    /** null = sin precio en el POS → se muestra "Precio en barra". Nunca se muestra $0. */
+    /** null = sin precio → se muestra "Precio en barra". Nunca se muestra $0. */
     priceCOP: z.number().int().positive().nullable(),
     categoryId: z.string(),
     image: z.string().nullable().optional(),
@@ -46,9 +46,9 @@ const artesanias = defineCollection({
     id: z.string().regex(/^[a-z0-9-]+$/, 'id en kebab-case'),
     name: z.string().min(1),
     description: z.string().optional(),
-    /** id de src/data/craft-categories.json (generado por `npm run carta`). */
+    /** id de src/data/craft-categories.json. */
     category: z.string().regex(/^[a-z0-9-]+$/),
-    /** null = "Pregunta el precio" (sin precio en el POS). */
+    /** null = "Pregunta el precio" (sin precio). */
     priceCOP: z.number().int().positive().nullable(),
     image: z.string().nullable().optional(),
     available: z.boolean().default(true),

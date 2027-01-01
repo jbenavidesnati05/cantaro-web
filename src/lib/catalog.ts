@@ -11,7 +11,7 @@ export type Workshop = CollectionEntry<'talleres'>['data'];
 export type CraftCategory = { id: string; name: string; icon: string; blurb: string; image: string | null; sortOrder: number };
 
 /**
- * Categorías de artesanías (las del POS), generadas por `npm run carta` desde carta/web.json.
+ * Categorías de artesanías (se editan en el panel /admin).
  * `image`: ilustración de marca opcional (recorte del banner), ruta relativa a src/assets.
  */
 export const CRAFT_CATEGORIES: CraftCategory[] = [...(craftCategories as CraftCategory[])].sort((a, b) => a.sortOrder - b.sortOrder);

@@ -1,6 +1,6 @@
 # Panel de administración de la carta — diseño (fase 1)
 
-Fecha: 1 ene 2027 · Estado: propuesto, pendiente de aprobación del dueño.
+Fecha: 1 ene 2027 · Estado: aprobado e implementado (fase 1). Falta que el dueño cargue los secretos en Cloudflare.
 
 ## Para qué
 Que el equipo de Cántaro actualice la carta virtual (`/menu`) y las artesanías sin depender de un programador,

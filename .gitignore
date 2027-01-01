@@ -30,3 +30,4 @@ carta/fuentes/
 
 # Secretos locales del Worker
 .dev.vars
+.wrangler/

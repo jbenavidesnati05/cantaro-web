@@ -1,7 +1,7 @@
 # Cántaro arte & diseño — cantaroarte.com
 
 Sitio web y carta digital (QR) de **Cántaro**: café, artesanías y talleres en Sibundoy, Putumayo.
-Hecho con Astro + Tailwind CSS v4, sitio estático publicado en Cloudflare Pages.
+Hecho con Astro + Tailwind CSS v4, sitio estático en Cloudflare Workers, con un Worker pequeño para el panel `/admin`.
 
 | Página | Ruta |
 |---|---|
@@ -27,31 +27,42 @@ npm run preview    # sirve dist/ para probar el build
 Todo el contenido está en archivos de datos; no hace falta tocar los componentes.
 Si un archivo tiene un error (falta un campo, precio con letras…), `npm run build` falla y avisa dónde.
 
-### Carta y artesanías: salen del POS
+### Carta y artesanías: panel `/admin`
 
-La web usa **la lista de productos del POS**. Un solo lugar para productos y precios:
+El equipo actualiza la carta desde el celular en **https://cantaroarte.com/admin** (contraseña compartida):
+productos, precios, descripciones, Agotado / Recomendado / Oculto, orden, categorías y **fotos reales**
+(la foto se recorta cuadrada y se comprime en el teléfono antes de subirla).
 
-1. En el POS, exporta los productos (`products-export.csv`) y reemplaza el archivo en `carta/pos/`.
-   También acepta las plantillas de importación `.xlsx`; usa una sola fuente para no duplicar productos.
-2. Ejecuta `npm run carta`. Genera la carta (`/menu`) y el catálogo (`/artesanias`) y muestra un resumen.
-3. Revisa con `npm run dev` y publica con `git add -A && git commit -m "carta: actualización" && git push`. El QR no cambia.
+- Cada "Guardar" es un commit en `main` hecho por el Worker; el sitio se reconstruye y el cambio se ve en **unos 2 minutos**. El QR no cambia.
+- **Precio** vacío → la web muestra "Precio en barra" (nunca $0). Se escribe como `3500`, `3.500` o `$ 3.500`.
+- **Oculto** en vez de borrar: el producto deja de verse pero se puede recuperar.
+- Las fotos quedan en `src/assets/menu/` y `src/assets/crafts/` (`<id>-<fecha>.jpg`).
+- Los archivos `src/content/menu/*.json`, `src/content/artesanias/products.json` y `src/data/craft-categories.json`
+  los escribe el panel. Se pueden editar a mano, pero mejor usar el panel para no pisar cambios.
+- Costo y margen **nunca** llegan a la web: `carta/pos/` y `carta/fuentes/` están fuera de git (el repositorio es público).
 
-Reglas:
-- **Precio** vacío o `0` → la web muestra "Precio en barra" (nunca $0). Con precio → se publica tal cual.
-- **Activo = No** (`is_active = no`) → no se publica. Categorías en `ignorar` (p. ej. Bolsas) → no se publican. Inventario controlado con **Stock 0** → "Agotado".
-- Se publica solo nombre, descripción y precio de venta. **Costo y margen nunca salen del computador**:
-  `carta/pos/` y `carta/fuentes/` están fuera de git (el repositorio es público). No los subas.
-- Notas internas en la descripción ("Se compra por caja…") no se publican.
+#### Configuración (una sola vez, la hace el dueño)
 
-`carta/web.json` (este sí se sube) decide:
-- qué categorías del POS van a la **carta** y cuáles a **artesanías**, en qué orden, con qué ícono y descripción;
-  una categoría nueva en el POS que no esté aquí **no se publica** y `npm run carta` avisa;
-- `fotos`: id del producto → foto en `src/assets/`. Sin foto, la tarjeta muestra el ícono de la categoría;
-- `fotosPorPalabra` (artesanías): si el nombre empieza por esa palabra usa esa foto; si no, la imagen de la categoría;
-- `recomendados`: productos que salen como "Recomendado" y en el inicio.
+1. **Token de GitHub:** GitHub → Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate.
+   Repository access: **solo `cantaro-web`**. Permisos: **Contents → Read and write** (nada más). Pon fecha de vencimiento y anótala.
+2. **Secretos en Cloudflare:** Workers y Pages → `cantaro-web` → Configuración → Variables y secretos → Agregar (tipo *Secreto*):
+   - `ADMIN_PASSWORD`: la contraseña del panel.
+   - `SESSION_SECRET`: un texto largo al azar (p. ej. `openssl rand -base64 32`).
+   - `GITHUB_TOKEN`: el token del paso 1.
+3. Cambiar la contraseña = cambiar `ADMIN_PASSWORD`. Cerrar todas las sesiones abiertas = cambiar `SESSION_SECRET`.
 
-Los archivos `src/content/menu/*.json`, `src/content/artesanias/products.json` y `src/data/craft-categories.json`
-se generan: no se editan a mano (se sobrescriben en el próximo `npm run carta`).
+Nunca escribas estos valores en el repositorio, el código ni los mensajes de commit.
+
+#### Probar el panel en local
+
+```bash
+cp .dev.vars.example .dev.vars   # pon una contraseña de prueba y FAKE_GITHUB=1
+npm run build
+npx wrangler dev                 # http://127.0.0.1:8787/admin
+npm test                         # pruebas del Worker
+```
+
+Con `FAKE_GITHUB=1` los guardados quedan en memoria (no se hace ningún commit real).
 
 ### Talleres
 - `src/content/talleres/workshops.json` — fecha `"YYYY-MM-DD"`, hora `"HH:MM"`. Los talleres pasados dejan de verse en la siguiente publicación.
@@ -82,7 +93,7 @@ Cada `git push` a `main` publica el sitio en **Cloudflare Workers** (Workers Bui
 
 ```bash
 git add -A
-git commit -m "carta: nuevos precios"
+git commit -m "feat: cambio en el sitio"
 git push
 ```
 
@@ -102,9 +113,12 @@ se publican con el aviso "de ejemplo". Cuando la información real esté cargada
 - [x] Número de WhatsApp (+57 310 3831420).
 - [x] Ubicación: Calle 17, Sibundoy (pin de Google Maps del dueño). Falta solo el número de casa, si lo hay.
 - [x] Horario: lunes a domingo, 9:00 a. m. a 7:00 p. m.
-- [x] Carta real y catálogo de artesanías con precios reales, generados desde la exportación del POS (`npm run carta`).
+- [x] Carta real y catálogo de artesanías con precios reales (tomados del POS).
+- [x] Panel `/admin` para actualizar la carta y subir fotos desde el celular.
+- [ ] Cargar en Cloudflare los secretos del panel (`ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`).
+- [ ] Fase 2: que el POS tome su catálogo de la web.
 - [ ] Postres y tortas: en el POS hay un solo producto genérico ("Postre o torta").
-- [ ] Fotos reales de la carta y de las artesanías: hoy son fotos ilustrativas CC0 (ver `CREDITS.md`). Para cambiar una, guarda la foto real en `src/assets/` y apunta a ella en `carta/web.json`.
+- [ ] Fotos reales de la carta y de las artesanías: hoy son fotos ilustrativas CC0 (ver `CREDITS.md`). Se suben desde el panel `/admin`.
 - [ ] Foto del agua en botella (hoy va con el ícono).
 - [ ] Calendario real de talleres.
 - [x] Preguntas frecuentes y proceso de inscripción a talleres (confirmados por el dueño).
