@@ -24,3 +24,6 @@ carta/fuentes/
 /*.xls
 /*.docx
 /*.csv
+
+# Espacio de trabajo local de los planes (no se sube)
+.superpowers/

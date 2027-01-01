@@ -31,6 +31,8 @@ const products = defineCollection({
     image: z.string().nullable().optional(),
     available: z.boolean().default(true),
     featured: z.boolean().default(false),
+    /** true = no se muestra en el sitio (el panel oculta en vez de borrar). */
+    hidden: z.boolean().default(false),
     sortOrder: z.number().int(),
     variants: z.array(variant).optional(),
     allergens: z.array(z.string()).optional(),
@@ -51,6 +53,7 @@ const artesanias = defineCollection({
     image: z.string().nullable().optional(),
     available: z.boolean().default(true),
     featured: z.boolean().default(false),
+    hidden: z.boolean().default(false),
     sortOrder: z.number().int(),
     demo: z.boolean().default(false),
   }),

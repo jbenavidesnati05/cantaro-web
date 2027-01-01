@@ -19,7 +19,7 @@ export const CRAFT_CATEGORIES: CraftCategory[] = [...(craftCategories as CraftCa
 export async function getCrafts(): Promise<Craft[]> {
   const items = await getCollection('artesanias');
   const known = new Set(CRAFT_CATEGORIES.map((c) => c.id));
-  const crafts = items.map((i) => i.data).filter((c) => showDemo || !c.demo);
+  const crafts = items.map((i) => i.data).filter((c) => !c.hidden && (showDemo || !c.demo));
   for (const c of crafts) {
     if (!known.has(c.category)) throw new Error(`Artesanía "${c.id}" apunta a la categoría inexistente "${c.category}"`);
   }

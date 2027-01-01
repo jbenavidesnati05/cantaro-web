@@ -19,7 +19,7 @@ export async function getMenu(): Promise<MenuSection[]> {
     getCollection('products'),
   ]);
 
-  const visible = products.map((p) => p.data).filter((p) => showDemo || !p.demo);
+  const visible = products.map((p) => p.data).filter((p) => !p.hidden && (showDemo || !p.demo));
   const categoryIds = new Set(categories.map((c) => c.data.id));
   for (const p of visible) {
     if (!categoryIds.has(p.categoryId)) {
