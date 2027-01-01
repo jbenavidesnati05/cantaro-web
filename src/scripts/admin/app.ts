@@ -210,7 +210,7 @@ function renderProductForm(p: Producto | null, categoryId?: string) {
       </div>
     </header>
     <form class="mx-auto max-w-2xl space-y-5 px-4 py-6 pb-28" novalidate>
-      <div class="flex items-start gap-4">
+      <div class="flex flex-wrap items-start gap-4">
         <div data-preview class="grid size-32 shrink-0 place-items-center overflow-hidden rounded-2xl bg-cream-100 text-sm text-bark-600">
           ${img ? `<img src="${esc(img)}" alt="Foto actual" class="size-full object-cover" />` : 'Sin foto'}
         </div>
@@ -237,7 +237,7 @@ function renderProductForm(p: Producto | null, categoryId?: string) {
           ${cats.map((c) => `<option value="${esc(c.id)}" ${c.id === current.category ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
         </select>
       </label>
-      <fieldset class="space-y-1 rounded-2xl bg-paper p-2 ring-1 ring-bark-800/10">
+      <fieldset class="min-w-0 space-y-1 rounded-2xl bg-paper p-2 ring-1 ring-bark-800/10">
         ${[
           ['available', 'Disponible', 'Si lo desmarcas, sale como "Agotado".', current.available],
           ['featured', 'Recomendado', 'Sale con la etiqueta ★ y en el inicio.', current.featured],

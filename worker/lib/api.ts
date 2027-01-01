@@ -12,7 +12,7 @@ import {
   type Coleccion,
   type Producto,
 } from './catalog.ts';
-import { ConflictError, commitFiles, readFiles, type GitHubConfig } from './github.ts';
+import { ConflictError, GitHubError, commitFiles, readFiles, type GitHubConfig } from './github.ts';
 import { fakeGitHub } from './fake-github.ts';
 import { photoPath, validatePhoto } from './photo.ts';
 import { SESSION_COOKIE, SESSION_MAX_AGE_S, createSession, passwordMatches, verifySession } from './session.ts';
@@ -209,7 +209,11 @@ export async function handleApi(req: Request, env: Env, deps: { now?: () => numb
   } catch (e) {
     if (e instanceof ValidationError) return error(400, e.message);
     if (e instanceof ConflictError) return error(409, e.message);
-    console.error(e);
+    // El registro (Cloudflare → Workers → cantaro-web → Registros) lleva el código y el motivo de GitHub; nunca el token.
+    console.error(`[panel] ${route}:`, e instanceof Error ? e.message : String(e));
+    if (e instanceof GitHubError && (e.status === 401 || e.status === 403)) {
+      return error(502, 'El panel no tiene permiso para guardar en GitHub. Avísale al administrador (revisar el token).');
+    }
     return error(502, 'No se pudo guardar en este momento. Intenta de nuevo en un rato.');
   }
 }

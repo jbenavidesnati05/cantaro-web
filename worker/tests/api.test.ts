@@ -160,3 +160,36 @@ test('sin deps.fetch usa el fetch global sin cambiarle el `this` (Cloudflare lan
     globalThis.fetch = original;
   }
 });
+
+test('GitHub sin permiso de escritura (403) → mensaje claro y registro con el motivo real, sin el token', async () => {
+  const { gh, env } = setup();
+  const denied: typeof fetch = async (input, init) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if ((init?.method ?? 'GET') === 'POST' && url.endsWith('/git/blobs')) {
+      return new Response(JSON.stringify({ message: 'Resource not accessible by personal access token' }), { status: 403 });
+    }
+    return gh.fetch(input, init);
+  };
+  const logs: string[] = [];
+  const original = console.error;
+  console.error = (...a: unknown[]) => void logs.push(a.map(String).join(' '));
+  try {
+    const r = await handleApi(
+      new Request(`${ORIGIN}/api/producto`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: ORIGIN, Cookie: await cookieFor() },
+        body: JSON.stringify({ coleccion: 'carta', producto: { id: 'cafe-negro', name: 'Café negro', category: 'bebidas', priceCOP: '2500' } }),
+      }),
+      env,
+      { now: () => NOW, fetch: denied },
+    );
+    assert.equal(r.status, 502);
+    assert.match(((await r.json()) as { error: string }).error, /permiso para guardar/);
+    const log = logs.join('\n');
+    assert.match(log, /403/);
+    assert.match(log, /Resource not accessible by personal access token/);
+    assert.ok(!log.includes(env.GITHUB_TOKEN + ' ') && !log.includes('Bearer'), 'el registro no debe llevar el token');
+  } finally {
+    console.error = original;
+  }
+});

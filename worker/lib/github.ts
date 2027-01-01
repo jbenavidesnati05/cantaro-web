@@ -8,6 +8,23 @@ export class ConflictError extends Error {
 
 export class GitHubError extends Error {
   override name = 'GitHubError';
+  /** Código HTTP que respondió GitHub (401/403 = token sin permiso o vencido). */
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
+/** Arma el error con el código y el motivo que da GitHub (nunca incluye el token). */
+async function githubError(res: Response, what: string): Promise<GitHubError> {
+  let reason = '';
+  try {
+    reason = String(((await res.json()) as { message?: unknown }).message ?? '');
+  } catch {
+    // cuerpo vacío o no JSON
+  }
+  return new GitHubError(`GitHub respondió ${res.status} al ${what}${reason ? `: ${reason}` : ''}`, res.status);
 }
 
 type FileChange = { path: string; content: string | Uint8Array };
@@ -28,7 +45,7 @@ async function gh(cfg: GitHubConfig, method: string, path: string, body?: unknow
 }
 
 async function json<T>(res: Response, what: string): Promise<T> {
-  if (!res.ok) throw new GitHubError(`GitHub respondió ${res.status} al ${what}`);
+  if (!res.ok) throw await githubError(res, what);
   return (await res.json()) as T;
 }
 
@@ -47,7 +64,7 @@ async function readAt(cfg: GitHubConfig, sha: string, paths: string[]): Promise<
   const entries = await Promise.all(
     paths.map(async (p) => {
       const res = await gh(cfg, 'GET', `/contents/${p.split('/').map(encodeURIComponent).join('/')}?ref=${sha}`, undefined, 'application/vnd.github.raw');
-      if (!res.ok) throw new GitHubError(`GitHub respondió ${res.status} al leer ${p}`);
+      if (!res.ok) throw await githubError(res, `leer ${p}`);
       return [p, await res.text()] as const;
     }),
   );
@@ -88,7 +105,7 @@ export async function commitFiles(
     );
     const res = await gh(cfg, 'PATCH', `/git/refs/heads/${cfg.branch}`, { sha: created.sha, force: false });
     if (res.ok) return { commit: created.sha };
-    if (res.status !== 422) throw new GitHubError(`GitHub respondió ${res.status} al actualizar la rama`);
+    if (res.status !== 422) throw await githubError(res, 'actualizar la rama');
   }
   throw new ConflictError('Alguien guardó al mismo tiempo; vuelve a intentar.');
 }
