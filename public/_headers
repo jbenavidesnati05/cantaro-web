@@ -11,3 +11,8 @@
 # Íconos e imagen para compartir
 /brand/*
   Cache-Control: public, max-age=604800
+
+# Panel de la carta: no se indexa ni se guarda en caché
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

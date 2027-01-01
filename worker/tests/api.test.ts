@@ -60,6 +60,7 @@ test('catálogo devuelve carta y artesanías', async () => {
   assert.ok(d.carta.categorias.length >= 3);
   assert.ok(d.artesanias.productos.length > 100);
   assert.ok(d.iconos.includes('coffee'));
+  assert.equal((d as unknown as { fotosBase: string }).fotosBase, 'https://raw.githubusercontent.com/dueno/repo/main/src/assets/');
 });
 
 test('POST desde otro origen → 403', async () => {

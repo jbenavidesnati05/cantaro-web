@@ -133,6 +133,8 @@ export async function handleApi(req: Request, env: Env, deps: { now?: () => numb
             productos: parseProducts('artesanias', f[PATHS.artesaniasProductos]!),
           },
           iconos: CATEGORY_ICONS,
+          // Las fotos actuales se ven desde el repo público (incluye las recién subidas, con unos minutos de caché).
+          fotosBase: `https://raw.githubusercontent.com/${env.GITHUB_REPO}/${env.GITHUB_BRANCH}/src/assets/`,
         });
       }
 

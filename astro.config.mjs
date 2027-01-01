@@ -8,6 +8,7 @@ export default defineConfig({
   // /menu.html → Cloudflare Pages sirve /menu sin redirección (la URL del QR queda limpia).
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  // El panel /admin no va al sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
   vite: { plugins: [tailwindcss()] },
 });
