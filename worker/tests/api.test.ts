@@ -145,3 +145,18 @@ test('logout vence la cookie', async () => {
   assert.equal(r.status, 204);
   assert.match(r.headers.get('Set-Cookie') ?? '', /Max-Age=0/);
 });
+
+test('sin deps.fetch usa el fetch global sin cambiarle el `this` (Cloudflare lanza "Illegal invocation")', async () => {
+  const { gh, env } = setup();
+  const original = globalThis.fetch;
+  globalThis.fetch = function (this: unknown, input: RequestInfo | URL, init?: RequestInit) {
+    if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+    return gh.fetch(input, init);
+  } as typeof fetch;
+  try {
+    const r = await handleApi(new Request(`${ORIGIN}/api/catalogo`, { headers: { Cookie: await cookieFor() } }), env, { now: () => NOW });
+    assert.equal(r.status, 200);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

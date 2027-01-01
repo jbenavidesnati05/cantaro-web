@@ -59,7 +59,8 @@ function readCookie(req: Request): string | null {
 let devFake: ReturnType<typeof fakeGitHub> | null = null;
 
 function github(env: Env, f?: typeof fetch): GitHubConfig {
-  let doFetch = f ?? fetch;
+  // En Workers, `fetch` llamado como método de otro objeto (cfg.fetch(...)) lanza "Illegal invocation".
+  let doFetch: typeof fetch = f ?? ((input, init) => fetch(input, init));
   if (!f && env.FAKE_GITHUB === '1') {
     devFake ??= fakeGitHub({}, async (path) => {
       const r = await fetch(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/${env.GITHUB_BRANCH}/${path}`);
