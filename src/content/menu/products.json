@@ -1,5 +1,5 @@
 [
-  { "id": "agua-de-panela", "name": "Agua de Panela", "description": "El tradicional aguapanela en leche.", "priceCOP": 3000, "categoryId": "bebidas", "sortOrder": 1, "image": "menu/agua-de-panela.jpg" },
+  { "id": "agua-de-panela", "name": "Agua de Panela", "description": "El tradicional aguapanela en leche.", "priceCOP": 3000, "categoryId": "bebidas", "sortOrder": 1, "image": "menu/agua-de-panela-20270101174721.jpg" },
   { "id": "agua-en-botella-300-ml", "name": "Agua en botella 300 ml", "priceCOP": 2000, "categoryId": "bebidas", "sortOrder": 2 },
   { "id": "aromatica-clasica-cantaro", "name": "Aromática Clásica cántaro", "description": "Frutos rojos y menta. De sabor equilibrado y para tardes frías.", "priceCOP": 3500, "categoryId": "bebidas", "sortOrder": 3, "image": "menu/aromatica-clasica.jpg" },
   { "id": "aromatica-frutal-andina-con-licor", "name": "Aromática Frutal andina con licor", "description": "Hierbabuena, manzanilla y eucalipto. Guayaba, maracuyá, manzana con panela y canela. Reconfortante, especial para el frío.", "priceCOP": 6000, "categoryId": "bebidas", "sortOrder": 4, "image": "menu/aromatica-frutal.jpg" },
