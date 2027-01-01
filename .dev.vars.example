@@ -1,0 +1,7 @@
+# Copia este archivo como .dev.vars (no se sube a git) para probar el panel en local:
+#   npm run build && npx wrangler dev   →   http://localhost:8787/admin
+ADMIN_PASSWORD=contraseña-de-prueba
+SESSION_SECRET=cualquier-texto-largo-y-aleatorio
+# Con FAKE_GITHUB=1 los cambios se guardan en memoria (se pierden al reiniciar) y no tocan el repo real.
+FAKE_GITHUB=1
+GITHUB_TOKEN=no-se-usa-con-fake

@@ -27,3 +27,6 @@ carta/fuentes/
 
 # Espacio de trabajo local de los planes (no se sube)
 .superpowers/
+
+# Secretos locales del Worker
+.dev.vars

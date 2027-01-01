@@ -5,11 +5,26 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cantaro-web",
   "compatibility_date": "2026-11-01",
+  // API del panel /admin (el resto del sitio sigue siendo estático).
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Solo /api/* pasa por el Worker; todo lo demás se sirve directo desde dist/.
+    "run_worker_first": ["/api/*"],
     // Sirve dist/404.html ("Este cántaro está vacío") en rutas inexistentes.
     "not_found_handling": "404-page",
     // /menu → menu.html sin barra final (la URL del QR queda limpia).
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Variables públicas del panel. Los secretos (ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN)
+  // se cargan en Cloudflare: Worker → Configuración → Variables y secretos. Nunca en este archivo.
+  "vars": {
+    "GITHUB_REPO": "jbenavidesnati05/cantaro-web",
+    "GITHUB_BRANCH": "main"
+  },
+  // Máximo 5 intentos de contraseña por minuto por IP.
+  "ratelimits": [
+    { "name": "LOGIN_LIMITER", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } }
+  ]
 }
