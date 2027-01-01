@@ -16,3 +16,9 @@
 /admin
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Carta para el POS (datos públicos, sin costos): siempre la versión más reciente
+/carta.json
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
